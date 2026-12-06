@@ -4,6 +4,8 @@
 
 header{
     display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
     width: 100%;
     justify-content: space-between;
     align-items: center;
@@ -17,6 +19,7 @@ input[type="search"]{
     outline: none;
     height: 30px;
     width: 300px;
+    max-width: 100%;
 }
 input[type="search"]::placeholder{
     padding-left: 5px;
@@ -80,6 +83,14 @@ input[type="search"]:focus, input[type="search"]:focus-visible{
     display: flex;
 
 }
+.questions{
+    flex: 1;
+    min-width: 0;
+}
+.sidebar{
+    flex: 0 0 270px;
+    max-width: 270px;
+}
 /* .sidebar{
     max-width: 500px;
     /* margin-left: auto; */
@@ -127,6 +138,8 @@ input[type="search"]:focus, input[type="search"]:focus-visible{
 }
 .question-footer{
     display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
     justify-content: space-between;
 }
 .question-tag{
@@ -141,6 +154,8 @@ input[type="search"]:focus, input[type="search"]:focus-visible{
 }
 .question-tags{
     display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
     justify-content: space-around;
 }
 .question-answers{
@@ -148,7 +163,7 @@ input[type="search"]:focus, input[type="search"]:focus-visible{
     align-items: end;
     margin-left: 5px;
 }
-#answers-header{
+.answers-header{
     margin-left: 10px;
 }
 #question-text{
@@ -162,6 +177,7 @@ input[type="search"]:focus, input[type="search"]:focus-visible{
 #best-answer{
     border: 3px solid #04bd54;
     background-color: rgb(236, 255, 242);
+    color: #1e1e1e;
 }
 .ask-button  button{
     background-color: #2e8b57;
@@ -238,6 +254,7 @@ input[type="search"]:focus, input[type="search"]:focus-visible{
     margin-left: 10px;
     margin-bottom: 10px;
     width: 600px;
+    max-width: calc(100% - 20px);
     height: 70px;
     border: 2px solid black;
     border-radius: 3px;
@@ -303,12 +320,14 @@ input[type="search"]:focus, input[type="search"]:focus-visible{
     border: 2px solid black;
     border-radius: 3px;
     width: 400px;
+    max-width: 100%;
     padding: 2px 6px;
 }
 .settings-row textarea{
     border: 2px solid black;
     border-radius: 3px;
     width: 400px;
+    max-width: 100%;
     height: 150px;
     padding: 2px 6px;
 }
@@ -339,7 +358,7 @@ input[type="file"]::file-selector-button:active {
     color: red;
     /* margin-left: 350px; */
 }
-#pass-input{
+.settings-row input.input-error{
     border: 2px solid red; 
 }
 #logo{
@@ -355,4 +374,69 @@ input[type="file"]::file-selector-button:active {
 }
 #logo-link{
     text-decoration: none;
+}
+
+/* Адаптивность */
+@media (max-width: 992px){
+    .central-area{
+        flex-direction: column;
+    }
+    .questions{
+        margin-right: 0;
+    }
+    .sidebar{
+        flex: none;
+        max-width: none;
+        margin: 0 10px;
+    }
+    .sidebar-tags{
+        max-width: none;
+    }
+}
+
+@media (max-width: 576px){
+    header{
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .search{
+        display: flex;
+        align-items: center;
+    }
+    .search input[type="search"]{
+        flex: 1;
+        width: auto;
+    }
+    .header-ask-and-user{
+        justify-content: space-between;
+    }
+    .question-info{
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .question-date-and-rating{
+        flex-direction: row;
+    }
+    .new-question-area{
+        width: 100%;
+        padding: 0 10px;
+    }
+    .settings-row{
+        flex-direction: column;
+        gap: 4px;
+    }
+    .settings-row label,
+    .label-spacer{
+        width: auto;
+    }
+    .label-spacer{
+        display: none;
+    }
+    .settings-row input[type="text"],
+    .settings-row input[type="email"],
+    .settings-row input[type="password"],
+    .settings-row textarea,
+    .avatar-column{
+        width: 100%;
+    }
 }
