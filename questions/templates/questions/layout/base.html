@@ -9,7 +9,7 @@
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
     <link rel="stylesheet" href=" {% static 'questions/css/index.css' %}">
     <link rel="icon" href="{% static 'questions/img/favicon.ico' %}">
-    <title>Quoi ? - Главная страница</title>
+    <title>Quoi ? - {% block title %}Главная страница{% endblock %}</title>
 </head>
 <body>
     <header>
@@ -27,9 +27,9 @@
             </div>
             
             <div class="header-user-info">
-                <img class="header-user-pfp" src="{% static 'questions/img/pfp.jpg' %}" alt="users pfp">
+                <img class="header-user-pfp" src="{% if user.profile %}{{ user.profile.avatar_url }}{% else %}{% static 'questions/img/pfp.jpg' %}{% endif %}" alt="users pfp">
                 <div class="header-user-actions" >
-                    <span>Igor Babochkin</span>
+                    <span>{{ user.get_full_name|default:user.username }}</span>
                     <div>
                         <a href="{% url "settings" %}">Settings</a>
                         <a href="{% url "login" %}">Log out</a>
@@ -62,22 +62,19 @@
             <div class="sidebar">
                 <div class="tags">
                     <div class="sidebar-header">Popular tags</div>
-                    <span class="tag"><a href="{% url 'tag' 'GruzinskayaKuhnya' %}">Грузинская кухня</a></span>
-                    <span class="tag"><a href="{% url 'tag' 'python' %}">python</a></span>
-                    <span class="tag"><a href="{% url 'tag' 'sql' %}">SQL</a></span>
-                    <span class="tag"><a href="{% url 'tag' 'kotiki' %}">котики</a></span>
-                    <span class="tag"><a href="{% url 'tag' 'java' %}">java</a></span>
-                    <span class="tag"><a href="{% url 'tag' 'perl' %}">perl</a></span>
-
+                    {% for tag in popular_tags %}
+                    <span class="tag"><a href="{{ tag.get_absolute_url }}">{{ tag.name }}</a></span>
+                    {% empty %}
+                    <span>Пока нет ни одного тега</span>
+                    {% endfor %}
                 </div>
                 <div class="members">
                     <div class="sidebar-header">Best members</div>
-                    <div class="member"><a href="">Sultan Laguchev</a></div>
-                    <div class="member"><a href="">Queen Victoria</a></div>
-                    <div class="member"><a href="">Rhododendrhone</a></div>
-                    <div class="member"><a href="">Bob</a></div>
-                    <div class="member"><a href="">YetAnotherMember</a></div>
-                    
+                    {% for member in best_members %}
+                    <div class="member"><a href="">{{ member.profile.display_name|default:member.username }}</a></div>
+                    {% empty %}
+                    <div>Пока нет ни одного участника</div>
+                    {% endfor %}
                 </div>
             </div>
         </div>

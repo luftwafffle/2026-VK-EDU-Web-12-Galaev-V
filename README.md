@@ -1,81 +1,88 @@
 ## Инструкция по запуску
 
-Проект можно запустить локально или через Docker Compose.
+Проект можно запустить через Docker Compose (Django + PostgreSQL) или локально.
 
 ### Требования
 
-- Python 3.9 или новее для локального запуска
-- Docker Desktop и Docker Compose для запуска через Docker
+- Docker Desktop и Docker Compose
+- Python 3.9+ для локального запуска
 
 ### Настройка окружения
 
-В корневой папке проекта, рядом с `manage.py`, создайте файл `.env` на основе `.env.example`.
-
-**macOS/Linux**
-```bash
-cp .env.example .env
-```
-
-**Windows PowerShell**
-```powershell
-Copy-Item .env.example .env
-```
-
-Укажите собственный `SECRET_KEY` в `.env`.
-
-
-
-### Вариант 1. Локальный запуск
-
-Создайте и активируйте виртуальное окружение.
-
-**macOS/Linux**
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
-**Windows PowerShell**
-```powershell
-python -m venv venv
-venv\Scripts\Activate.ps1
-```
-
-Установите зависимости и выполните миграции:
+Конфигурация хранится в переменных окружения. В репозитории есть пример `.env.example`,
+на его основе создайте два файла рядом с `manage.py`:
 
 ```bash
-python -m pip install -r requirements.txt
-python manage.py migrate
+cp .env.example .env.local    # локальный запуск: DB_HOST=localhost, DB_PORT=5433
+cp .env.example .env.docker   # docker-compose:   DB_HOST=db,        DB_PORT=5432
 ```
 
-Запустите локальный сервер:
+Укажите в них собственные `SECRET_KEY` и пароль БД. Файлы `.env.*` в git не попадают.
 
-```bash
-python manage.py runserver
-```
-
-Откройте в браузере <http://127.0.0.1:8000/>.
-
-### Вариант 2. Запуск через Docker Compose
-
-Убедитесь, что Docker Desktop запущен. Откройте терминал в папке проекта и выполните:
+### Вариант 1. Docker Compose
 
 ```bash
 docker compose up --build
 ```
 
-Проект будет доступен по адресу <http://localhost:8000/>.
+Будут подняты два сервиса: `db` (PostgreSQL 16, данные в volume `pgdata`) и `questions` (Django).
+Миграции применяются автоматически при старте. Сайт — <http://localhost:8000/>.
 
-Чтобы остановить контейнеры, нажмите `Ctrl+C`.
+Создать администратора и наполнить базу:
+
+```bash
+docker compose exec questions python manage.py createsuperuser
+docker compose exec questions python manage.py fill_db 10000
+```
+
+Остановить: `Ctrl+C`; удалить контейнеры вместе с данными БД: `docker compose down -v`.
+
+### Вариант 2. Локальный запуск
+
+PostgreSQL можно взять из compose (наружу проброшен на порт 5433):
+
+```bash
+docker compose up -d db
+python3 -m venv venv
+source venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py fill_db 100
+python manage.py runserver
+```
+
+### Наполнение базы
+
+```bash
+python manage.py fill_db <ratio> [--seed N]
+```
+
+| Сущность | Количество |
+|---|---|
+| пользователи (+ профили) | ratio |
+| теги | ratio |
+| вопросы | ratio × 10 |
+| ответы | ratio × 100 |
+| оценки вопросов и ответов | ratio × 200 |
+
+Используются Faker (`ru_RU`) и `bulk_create` пачками; рейтинги и счётчики ответов
+пересчитываются одним `UPDATE` на таблицу.
+
+### django-debug-toolbar
+
+Установлен и подключается только при `DEBUG=True`. Чтобы панель появилась, задайте
+в `.env.local` / `.env.docker` `DEBUG_TOOLBAR=True` и перезапустите сервер.
 
 ### Список страниц
 
-- `/` — главная страница, список новых вопросов и пагинация
-- `/hot/` — список горячих вопросов
+- `/` — новые вопросы
+- `/hot/` — лучшие вопросы (по рейтингу)
 - `/tag/<название_тега>/` — вопросы по тегу
 - `/question/<id>/` — страница вопроса и ответы
-- `/ask/` — форма создания вопроса
-- `/login/` — форма входа
-- `/register/` — форма регистрации
-- `/settings/` — страница настроек профиля
+- `/admin/` — административная панель
+- `/ask/`, `/login/`, `/register/`, `/settings/` — формы (вёрстка)
 
+Несуществующий вопрос, тег или номер страницы → 404. На пустой базе выводится
+«Пока нет ни одного вопроса / ответа».

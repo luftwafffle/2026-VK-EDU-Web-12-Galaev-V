@@ -1,0 +1,16 @@
+{% extends 'questions/layout/base.html' %}
+
+{% block title %}Тег «{{ tag.name }}»{% endblock %}
+
+{% block questions-header %}
+<div class="main-header">
+    <span id="questions-header">Тег: {{ tag.name }}</span>
+    <span id="hot-questions-link"><a href="{% url 'index' %}">New questions</a></span>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="questions">
+    {% include 'questions/partials/questions_list.html' with empty_text="Пока нет ни одного вопроса с этим тегом" %}
+</div>
+{% endblock %}

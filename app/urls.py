@@ -1,33 +1,24 @@
-"""
-URL configuration for app project.
-
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/4.2/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
-"""
+from django.conf import settings
+from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import path
-from questions import views
+from django.urls import include, path
 
+from questions import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('',views.index, name='index'),
-    path('secret/', views.secretView, name='secret'),
-    path('hot', views.hot, name='hot'),
+    path('', views.index, name='index'),
+    path('hot/', views.hot, name='hot'),
     path('tag/<str:tag_name>/', views.tag_questions, name='tag'),
     path('question/<int:question_id>/', views.question_details, name='question_details'),
+    path('secret/', views.secretView, name='secret'),
     path('login/', views.login, name='login'),
     path('register/', views.register, name='register'),
     path('settings/', views.settings, name='settings'),
     path('ask/', views.ask, name='ask'),
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    if 'debug_toolbar' in settings.INSTALLED_APPS:
+        urlpatterns.append(path('__debug__/', include('debug_toolbar.urls')))
