@@ -1,0 +1,31 @@
+{% extends 'questions/layout/base.html' %}
+
+{% block title %}{{ question.title }}{% endblock %}
+
+{% block content %}
+<div class="questions">
+
+    {% include "questions/partials/question.html" %}
+
+    <div id="answers-header"><h2>Ответы</h2></div>
+    <div class="answers">
+        {% for answer in page_obj %}
+            {% include "questions/partials/answer.html" %}
+        {% empty %}
+            <p class="empty-state">Пока нет ни одного ответа к этому вопросу</p>
+        {% endfor %}
+
+        {% include 'questions/partials/pagination.html' %}
+    </div>
+
+    {% if user.is_authenticated %}
+    <div class="users-answer">
+        <div id="answers-header"><h2>Ваш ответ:</h2></div>
+        <textarea class="user-answer-textarea" placeholder="расскажите всё что знаете"></textarea>
+        <div class="answer-button">
+            <a><button>Ответить</button></a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock content %}

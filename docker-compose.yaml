@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    env_file:
+      - .env.docker
+    volumes:
+      - pgdata:/var/lib/postgresql/data  # данные БД переживают перезапуск контейнеров
+    ports:
+      # Наружу — 5433 (5432 на хосте часто занят локальным PostgreSQL).
+      # Внутри сети compose Django ходит в db:5432, этот порт ему не нужен.
+      - "${DB_HOST_PORT:-5433}:5432"
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  questions:
+    build: .
+    env_file:
+      - .env.docker
+    environment:
+      ENV_FILE: .env.docker
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/questions
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - backend
+
+networks:
+  backend:
+    driver: bridge
+
+volumes:
+  pgdata:

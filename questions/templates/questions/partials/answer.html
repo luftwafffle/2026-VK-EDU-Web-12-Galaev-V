@@ -1,0 +1,27 @@
+{% load static %}
+
+<div class="question" id="answer-{{ answer.pk }}">
+    <div class="question-info">
+        <div class="question-user-info">
+            <img class="question-user-pfp" src="{% if answer.author.profile %}{{ answer.author.profile.avatar_url }}{% else %}{% static 'questions/img/pfp.jpg' %}{% endif %}" alt="users pfp">
+            <span class="question-username">{{ answer.author.profile.display_name|default:answer.author.username }}</span>
+        </div>
+        <div class="question-date-and-rating">
+            <span class="question-datetime">{{ answer.created_at|date:"j E Y, H:i" }}</span>
+
+            <div class="question-rating btn-group btn-group-sm">
+                <button class="theme-danger btn-subtle " >-</button>
+                <button class="btn-solid theme-secondary disabled ">{{ answer.rating }}</button>
+                <button class="theme-success btn-subtle " >+</button>
+            </div>
+        </div>
+    </div>
+
+    <p>{{ answer.text }}</p>
+    <div class="answer-footer">
+        <div class="form-field">
+            <input type="checkbox" id="check-{{ answer.pk }}" class="check" {% if answer.is_correct %}checked{% endif %} disabled />
+            <label for="check-{{ answer.pk }}">Correct!</label>
+        </div>
+    </div>
+</div>

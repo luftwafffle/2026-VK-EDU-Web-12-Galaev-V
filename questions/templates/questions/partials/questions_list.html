@@ -1,0 +1,7 @@
+{% for question in page_obj %}
+    {% include 'questions/partials/question.html' %}
+{% empty %}
+    <p class="empty-state">{{ empty_text|default:"Пока нет ни одного вопроса" }}</p>
+{% endfor %}
+
+{% include 'questions/partials/pagination.html' %}
