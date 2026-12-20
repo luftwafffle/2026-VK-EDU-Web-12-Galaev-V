@@ -1,3 +1,4 @@
+
 .idea/
 .vscode/
 .DS_Store
@@ -15,7 +16,7 @@ db.sqlite3
 media/
 /static/
 
-# переменные окружения: секреты в git не попадают, пример — в .env.example
 .env
 .env.*
 !.env.example
+
