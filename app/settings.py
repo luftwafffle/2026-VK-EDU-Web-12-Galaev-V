@@ -56,6 +56,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'core',
     'questions',
 ]
 
@@ -81,6 +82,7 @@ TEMPLATES = [
             'context_processors': [
                 'django.template.context_processors.debug',
                 'django.template.context_processors.request',
+                'django.template.context_processors.media',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'questions.context_processors.sidebar',
@@ -127,16 +129,26 @@ USE_I18N = True
 USE_TZ = True
 
 
+# ---------- Авторизация и CSRF ----------
+
+LOGIN_URL = '/login/'
+LOGIN_REDIRECT_URL = '/'
+CSRF_FAILURE_VIEW = 'core.views.csrf_failure'
+
+
 # ---------- Статика и медиа ----------
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'static'
 STATICFILES_DIRS = [BASE_DIR / 'questions' / 'static']
 
-MEDIA_URL = 'media/'
+MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
 DEFAULT_AVATAR = 'questions/img/pfp.jpg'
+AVATAR_MAX_SIZE_MB = 5
+AVATAR_MAX_SIZE = AVATAR_MAX_SIZE_MB * 1024 * 1024
+AVATAR_ALLOWED_EXTENSIONS = ('jpg', 'jpeg', 'png', 'gif', 'webp')
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 

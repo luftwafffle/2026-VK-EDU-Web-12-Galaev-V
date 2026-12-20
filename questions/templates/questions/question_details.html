@@ -19,12 +19,47 @@
     </div>
 
     {% if user.is_authenticated %}
-    <div class="users-answer">
+    <form method="post" action="{% url 'question_details' question.pk %}#answer-form" id="answer-form" class="users-answer" novalidate>
+        {% csrf_token %}
         <div id="answers-header"><h2>Ваш ответ:</h2></div>
-        <textarea class="user-answer-textarea" placeholder="расскажите всё что знаете"></textarea>
-        <div class="answer-button">
-            <a><button>Ответить</button></a>
+
+        {% if form.non_field_errors %}
+        <div class="answer-form-errors">
+            {% for error in form.non_field_errors %}
+                <div class="wrong-password">{{ error }}</div>
+            {% endfor %}
         </div>
+        {% endif %}
+
+        {{ form.text }}
+        {% if form.text.errors %}
+        <div class="answer-form-errors">
+            {% for error in form.text.errors %}
+                <div class="wrong-password">{{ error }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="answer-button">
+            <button type="submit">Ответить</button>
+        </div>
+    </form>
+    {% else %}
+    <div class="users-answer users-answer-disabled" title="Войдите, чтобы оставить ответ">
+        <div id="answers-header"><h2>Ваш ответ:</h2></div>
+        <textarea
+            class="user-answer-textarea"
+            placeholder="Войдите в аккаунт, чтобы оставить ответ"
+            disabled
+            title="Войдите, чтобы оставить ответ"
+        ></textarea>
+        <div class="answer-button">
+            <button type="button" disabled title="Войдите, чтобы оставить ответ">Ответить</button>
+        </div>
+        <p class="unauth-hint">
+            <a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}">Войдите</a>
+            или <a href="{% url 'signup' %}">зарегистрируйтесь</a>, чтобы добавить ответ.
+        </p>
     </div>
     {% endif %}
 </div>

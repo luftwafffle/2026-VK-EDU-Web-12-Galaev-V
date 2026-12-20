@@ -7,15 +7,16 @@ from questions import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('', include('core.urls')),
     path('', views.index, name='index'),
     path('hot/', views.hot, name='hot'),
     path('tag/<str:tag_name>/', views.tag_questions, name='tag'),
     path('question/<int:question_id>/', views.question_details, name='question_details'),
-    path('secret/', views.secretView, name='secret'),
-    path('login/', views.login, name='login'),
-    path('register/', views.register, name='register'),
-    path('settings/', views.settings, name='settings'),
     path('ask/', views.ask, name='ask'),
+    path('api/questions/vote/', views.question_vote, name='question_vote'),
+    path('api/answers/vote/', views.answer_vote, name='answer_vote'),
+    path('api/answers/correct/', views.mark_correct_answer, name='mark_correct_answer'),
+    path('secret/', views.secretView, name='secret'),
 ]
 
 if settings.DEBUG:

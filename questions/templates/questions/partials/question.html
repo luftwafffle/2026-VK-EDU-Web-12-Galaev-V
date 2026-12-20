@@ -1,24 +1,44 @@
 {% load static %}
 
-<div class="question">
+<div class="question" id="question-{{ question.pk }}">
     <div class="question-info">
         <div class="question-user-info">
             <img class="question-user-pfp" src="{% if question.author.profile %}{{ question.author.profile.avatar_url }}{% else %}{% static 'questions/img/pfp.jpg' %}{% endif %}" alt="users pfp">
-            <span class="question-username">{{ question.author.profile.display_name|default:question.author.username }}</span>
+            <span class="question-username">{% if question.author.profile %}{{ question.author.profile.display_name }}{% else %}{{ question.author.username }}{% endif %}</span>
         </div>
         <div class="question-date-and-rating">
             <span class="question-datetime">{{ question.created_at|date:"j E Y, H:i" }}</span>
 
-            <div class="question-rating btn-group btn-group-sm">
-                <button class="theme-danger btn-subtle " >-</button>
-                <button class="btn-solid theme-secondary disabled ">{{ question.rating }}</button>
-                <button class="theme-success btn-subtle " >+</button>
+            <div class="question-rating btn-group btn-group-sm" data-vote-box="question" data-object-id="{{ question.pk }}">
+                {% if user.is_authenticated %}
+                <button
+                    type="button"
+                    class="theme-danger btn-subtle js-vote-btn {% if question.user_vote == -1 %}vote-active{% endif %}"
+                    data-vote-target="question"
+                    data-id="{{ question.pk }}"
+                    data-vote-type="dislike"
+                    {% if question.user_vote == -1 %}disabled title="Вы уже поставили дизлайк этому вопросу"{% else %}title="Не нравится"{% endif %}
+                >-</button>
+                <button type="button" class="btn-solid theme-secondary disabled js-rating-value" disabled>{{ question.rating }}</button>
+                <button
+                    type="button"
+                    class="theme-success btn-subtle js-vote-btn {% if question.user_vote == 1 %}vote-active{% endif %}"
+                    data-vote-target="question"
+                    data-id="{{ question.pk }}"
+                    data-vote-type="like"
+                    {% if question.user_vote == 1 %}disabled title="Вы уже поставили лайк этому вопросу"{% else %}title="Нравится"{% endif %}
+                >+</button>
+                {% else %}
+                <button type="button" class="theme-danger btn-subtle" disabled title="Войдите, чтобы оценить вопрос">-</button>
+                <button type="button" class="btn-solid theme-secondary disabled js-rating-value" disabled title="Рейтинг вопроса">{{ question.rating }}</button>
+                <button type="button" class="theme-success btn-subtle" disabled title="Войдите, чтобы оценить вопрос">+</button>
+                {% endif %}
             </div>
         </div>
     </div>
 
     <h2><a href="{{ question.get_absolute_url }}">{{ question.title }}</a></h2>
-    <p>{{ question.text }}</p>
+    <p>{{ question.text|linebreaksbr }}</p>
 
     <div class="question-footer">
         <div class="question-answers">

@@ -1,3 +1,6 @@
+from pathlib import Path
+import uuid
+
 from django.conf import settings
 from django.contrib.auth.models import User
 from django.db import models
@@ -19,12 +22,21 @@ def ru_plural(number, one, few, many):
     return many
 
 
+def avatar_upload_to(instance, filename):
+    """Генерирует неперебираемый путь с UUID4: avatars/YYYY/MM/<uuid4>.<ext>."""
+    ext = Path(filename).suffix.lower()
+    if not ext or len(ext) > 10:
+        ext = '.jpg'
+    now = timezone.now()
+    return f'avatars/{now:%Y/%m}/{uuid.uuid4().hex}{ext}'
+
+
 class Profile(models.Model):
     user = models.OneToOneField(
         User, on_delete=models.CASCADE, related_name='profile', verbose_name='пользователь',
     )
     avatar = models.ImageField(
-        'аватар', upload_to='avatars/%Y/%m/', blank=True, null=True,
+        'аватар', upload_to=avatar_upload_to, blank=True, null=True,
     )
     nickname = models.CharField('никнейм', max_length=64, blank=True)
 
@@ -161,8 +173,28 @@ class Answer(models.Model):
     def short_text(self):
         return self.text if len(self.text) <= 60 else f'{self.text[:57]}...'
 
+    def get_page_url(self, per_page=10):
+        """Возвращает URL нужной страницы пагинации ответов с якорем #answer-<id>."""
+        same_correct_before = (
+            models.Q(is_correct=self.is_correct, rating__gt=self.rating)
+            | models.Q(is_correct=self.is_correct, rating=self.rating, created_at__lt=self.created_at)
+            | models.Q(
+                is_correct=self.is_correct,
+                rating=self.rating,
+                created_at=self.created_at,
+                pk__lt=self.pk,
+            )
+        )
+        condition = same_correct_before if self.is_correct else (models.Q(is_correct=True) | same_correct_before)
+        before_count = Answer.objects.filter(question_id=self.question_id).filter(condition).count()
+        page = before_count // per_page + 1
+        base_url = reverse('question_details', args=[self.question_id])
+        if page > 1:
+            return f'{base_url}?page={page}#answer-{self.pk}'
+        return f'{base_url}#answer-{self.pk}'
+
     def get_absolute_url(self):
-        return f'{self.question.get_absolute_url()}#answer-{self.pk}'
+        return self.get_page_url()
 
 
 class LikeValue(models.IntegerChoices):
