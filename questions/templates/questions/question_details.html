@@ -1,6 +1,11 @@
 {% extends 'questions/layout/base.html' %}
+{% load static %}
 
 {% block title %}{{ question.title }}{% endblock %}
+
+{% block extra_scripts %}
+<script defer src="{% static 'questions/js/centrifuge.js' %}"></script>
+{% endblock %}
 
 {% block content %}
 <div class="questions">
@@ -8,7 +13,19 @@
     {% include "questions/partials/question.html" %}
 
     <div id="answers-header"><h2>Ответы</h2></div>
-    <div class="answers">
+    <div id="realtime-answers-alert-box" class="realtime-answers-alert-box"></div>
+    <div
+        class="answers"
+        id="question-answers-list"
+        data-centrifugo-ws-url="{{ centrifugo_ws_url }}"
+        data-centrifugo-token="{{ centrifugo_token }}"
+        data-centrifugo-channel="{{ centrifugo_channel }}"
+        data-question-id="{{ question.pk }}"
+        data-current-page="{{ page_obj.number }}"
+        data-is-authenticated="{{ user.is_authenticated|yesno:'1,0' }}"
+        data-is-question-author="{% if user.is_authenticated and user.id == question.author_id %}1{% else %}0{% endif %}"
+        data-default-avatar-url="{% static 'questions/img/pfp.jpg' %}"
+    >
         {% for answer in page_obj %}
             {% include "questions/partials/answer.html" %}
         {% empty %}

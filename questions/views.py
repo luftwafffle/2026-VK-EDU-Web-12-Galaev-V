@@ -4,6 +4,7 @@ from django.contrib.auth.views import redirect_to_login
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 
+from .centrifugo import generate_centrifugo_token, get_question_channel
 from .forms import (
     AnswerForm,
     AnswerVoteForm,
@@ -57,6 +58,9 @@ def question_details(request, question_id):
             'question': question,
             'page_obj': page_obj,
             'form': form,
+            'centrifugo_ws_url': settings.CENTRIFUGO_WS_URL,
+            'centrifugo_token': generate_centrifugo_token(request.user),
+            'centrifugo_channel': get_question_channel(question.pk),
         },
     )
 
@@ -142,6 +146,37 @@ def mark_correct_answer(request):
         )
     result = form.save()
     return JsonResponse({'ok': True, **result})
+
+
+def search_questions(request):
+    if request.method != 'GET':
+        return JsonResponse(
+            {'ok': False, 'error': 'Метод не поддерживается. Используйте GET.'},
+            status=405,
+        )
+
+    raw_query = (request.GET.get('q') or '').strip()
+    if not raw_query:
+        return JsonResponse({'ok': True, 'query': '', 'results': []})
+
+    matched = Question.objects.fulltext_search(raw_query).only(
+        'id', 'title', 'text', 'rating', 'answers_count', 'created_at',
+    )[:10]
+
+    results = []
+    for item in matched:
+        normalized_text = ' '.join(item.text.split())
+        snippet = normalized_text if len(normalized_text) <= 110 else f'{normalized_text[:107]}...'
+        results.append({
+            'id': item.pk,
+            'title': item.title,
+            'snippet': snippet,
+            'url': item.get_absolute_url(),
+            'rating': item.rating,
+            'answers_label': item.answers_label,
+        })
+
+    return JsonResponse({'ok': True, 'query': raw_query, 'results': results})
 
 
 def secretView(request):

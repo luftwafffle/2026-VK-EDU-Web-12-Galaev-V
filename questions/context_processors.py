@@ -1,27 +1,20 @@
-from django.contrib.auth.models import User
-from django.core.cache import cache
-from django.db.models import Count
+from .sidebar import (
+    BEST_MEMBERS_CACHE_KEY,
+    POPULAR_TAGS_CACHE_KEY,
+    get_best_members,
+    get_popular_tags,
+)
 
-from .models import Tag
-
-SIDEBAR_CACHE_KEY = 'sidebar'
-SIDEBAR_CACHE_TIMEOUT = 60 * 5
+__all__ = (
+    'POPULAR_TAGS_CACHE_KEY',
+    'BEST_MEMBERS_CACHE_KEY',
+    'sidebar',
+)
 
 
 def sidebar(request):
-    """Популярные теги и лучшие пользователи для сайдбара (кэшируются на 5 минут)."""
-    data = cache.get(SIDEBAR_CACHE_KEY)
-    if data is None:
-        data = {
-            'popular_tags': list(
-                Tag.objects.annotate(questions_total=Count('questions'))
-                .order_by('-questions_total', 'name')[:10]
-            ),
-            'best_members': list(
-                User.objects.select_related('profile')
-                .annotate(answers_total=Count('answers'))
-                .order_by('-answers_total', 'id')[:5]
-            ),
-        }
-        cache.set(SIDEBAR_CACHE_KEY, data, SIDEBAR_CACHE_TIMEOUT)
-    return data
+    """Популярные теги и лучшие пользователи для правой колонки (из кэша с fallback в БД)."""
+    return {
+        'popular_tags': get_popular_tags(),
+        'best_members': get_best_members(),
+    }

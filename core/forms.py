@@ -4,12 +4,10 @@ from django import forms
 from django.conf import settings
 from django.contrib.auth import authenticate, password_validation
 from django.contrib.auth.models import User
-from django.core.cache import cache
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.core.files.uploadedfile import UploadedFile
 from django.db import transaction
 
-from questions.context_processors import SIDEBAR_CACHE_KEY
 from questions.models import Profile
 
 ALLOWED_IMAGE_FORMATS = {'JPEG', 'PNG', 'GIF', 'WEBP'}
@@ -219,7 +217,6 @@ class SignupForm(StyledFormMixin, forms.ModelForm):
                     nickname=self.cleaned_data['nickname'],
                     avatar=self.cleaned_data.get('avatar') or None,
                 )
-                cache.delete(SIDEBAR_CACHE_KEY)
             return user
 
 
@@ -310,5 +307,4 @@ class ProfileForm(StyledFormMixin, forms.ModelForm):
                 if isinstance(uploaded_avatar, UploadedFile):
                     profile.avatar = uploaded_avatar
                 profile.save()
-                cache.delete(SIDEBAR_CACHE_KEY)
             return user

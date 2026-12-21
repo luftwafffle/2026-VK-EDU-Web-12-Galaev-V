@@ -47,6 +47,7 @@ def env_list(name, default=''):
 SECRET_KEY = env('SECRET_KEY', required=True)
 DEBUG = env_bool('DEBUG')
 ALLOWED_HOSTS = env_list('ALLOWED_HOSTS', 'localhost,127.0.0.1')
+SITE_BASE_URL = env('SITE_BASE_URL', 'http://localhost:8000')
 
 
 INSTALLED_APPS = [
@@ -56,6 +57,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.postgres',
     'core',
     'questions',
 ]
@@ -108,9 +110,80 @@ DATABASES = {
     }
 }
 
+
+# ---------- Локализация (админка на русском) ----------
+
+LANGUAGE_CODE = 'ru'
+TIME_ZONE = 'Europe/Moscow'
+USE_I18N = True
+USE_TZ = True
+
+
+# ---------- Redis: кэш, брокер Celery и расписание Celery Beat ----------
+
+REDIS_HOST = env('REDIS_HOST', 'localhost')
+REDIS_PORT = int(env('REDIS_PORT', '6379'))
+REDIS_CACHE_DB = int(env('REDIS_CACHE_DB', '0'))
+REDIS_BROKER_DB = int(env('REDIS_BROKER_DB', '1'))
+REDIS_BEAT_DB = int(env('REDIS_BEAT_DB', '2'))
+REDIS_CACHE_TIMEOUT = int(env('REDIS_CACHE_TIMEOUT', str(60 * 10)))
+
+if len({REDIS_CACHE_DB, REDIS_BROKER_DB, REDIS_BEAT_DB}) != 3:
+    raise ImproperlyConfigured(
+        'REDIS_CACHE_DB, REDIS_BROKER_DB и REDIS_BEAT_DB должны использовать разные номера баз Redis.'
+    )
+
 CACHES = {
-    'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache'},
+    'default': {
+        'BACKEND': 'django_redis.cache.RedisCache',
+        'LOCATION': f'redis://{REDIS_HOST}:{REDIS_PORT}/{REDIS_CACHE_DB}',
+        'OPTIONS': {'CLIENT_CLASS': 'django_redis.client.DefaultClient'},
+        'TIMEOUT': REDIS_CACHE_TIMEOUT,
+    }
 }
+
+CELERY_BROKER_URL = f'redis://{REDIS_HOST}:{REDIS_PORT}/{REDIS_BROKER_DB}'
+CELERY_RESULT_BACKEND = f'redis://{REDIS_HOST}:{REDIS_PORT}/{REDIS_BEAT_DB}'
+CELERY_BEAT_SCHEDULER = 'redbeat.RedBeatScheduler'
+CELERY_REDBEAT_REDIS_URL = f'redis://{REDIS_HOST}:{REDIS_PORT}/{REDIS_BEAT_DB}'
+CELERY_TIMEZONE = TIME_ZONE
+CELERY_TASK_TRACK_STARTED = True
+
+SIDEBAR_POPULAR_TAGS_INTERVAL = int(env('SIDEBAR_POPULAR_TAGS_INTERVAL', '300'))
+SIDEBAR_BEST_MEMBERS_INTERVAL = int(env('SIDEBAR_BEST_MEMBERS_INTERVAL', '300'))
+SIDEBAR_CACHE_TIMEOUT = int(env('SIDEBAR_CACHE_TIMEOUT', '900'))
+
+CELERY_BEAT_SCHEDULE = {
+    'update-popular-tags-cache': {
+        'task': 'questions.tasks.update_popular_tags_cache',
+        'schedule': SIDEBAR_POPULAR_TAGS_INTERVAL,
+    },
+    'update-best-members-cache': {
+        'task': 'questions.tasks.update_best_members_cache',
+        'schedule': SIDEBAR_BEST_MEMBERS_INTERVAL,
+    },
+}
+
+
+# ---------- Centrifugo ----------
+
+CENTRIFUGO_TOKEN_HMAC_SECRET_KEY = env('CENTRIFUGO_TOKEN_HMAC_SECRET_KEY', required=True)
+CENTRIFUGO_API_KEY = env('CENTRIFUGO_API_KEY', required=True)
+CENTRIFUGO_API_URL = env('CENTRIFUGO_API_URL', 'http://localhost:8010/api')
+CENTRIFUGO_WS_URL = env('CENTRIFUGO_WS_URL', 'ws://localhost:8010/connection/websocket')
+CENTRIFUGO_NAMESPACE = env('CENTRIFUGO_NAMESPACE', 'questions')
+CENTRIFUGO_TOKEN_TTL = int(env('CENTRIFUGO_TOKEN_TTL', '3600'))
+
+
+# ---------- Email / SMTP ----------
+
+EMAIL_BACKEND = env('EMAIL_BACKEND', 'django.core.mail.backends.smtp.EmailBackend')
+EMAIL_HOST = env('EMAIL_HOST', 'localhost')
+EMAIL_PORT = int(env('EMAIL_PORT', '1025'))
+EMAIL_HOST_USER = env('EMAIL_HOST_USER', '')
+EMAIL_HOST_PASSWORD = env('EMAIL_HOST_PASSWORD', '')
+EMAIL_USE_TLS = env_bool('EMAIL_USE_TLS', 'False')
+DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', 'noreply@quoi.local')
 
 
 AUTH_PASSWORD_VALIDATORS = [
@@ -119,14 +192,6 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
     {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
-
-
-# ---------- Локализация (админка на русском) ----------
-
-LANGUAGE_CODE = 'ru'
-TIME_ZONE = 'Europe/Moscow'
-USE_I18N = True
-USE_TZ = True
 
 
 # ---------- Авторизация и CSRF ----------

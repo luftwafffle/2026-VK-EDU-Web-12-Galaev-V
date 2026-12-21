@@ -25,8 +25,13 @@ input[type="search"]:focus, input[type="search"]:focus-visible{
     border: 2px solid rgb(128, 45, 128);
 }
 .search{
-    align-items:end;
+    display: flex;
+    align-items: center;
     height: min-content;
+    position: relative;
+}
+.search-input-wrap{
+    position: relative;
 }
 .search > button {
     background-color: #2e8b57;
@@ -471,4 +476,89 @@ input[type="file"]::file-selector-button:active {
 }
 #logo-link{
     text-decoration: none;
+}
+
+/* ---------- Полнотекстовый поиск: выпадающие подсказки ---------- */
+
+.search-suggestions{
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    width: 420px;
+    max-width: 85vw;
+    max-height: 380px;
+    overflow-y: auto;
+    background-color: #ffffff;
+    border: 2px solid #000000;
+    border-radius: 6px;
+    box-shadow: 5px 5px 0px -1px #000000;
+    z-index: 1000;
+}
+.search-suggestion-item{
+    display: block;
+    padding: 8px 12px;
+    color: #000000;
+    text-decoration: none;
+    border-bottom: 1px solid #e2e2e2;
+}
+.search-suggestion-item:last-child{
+    border-bottom: none;
+}
+.search-suggestion-item:hover,
+.search-suggestion-item.is-active{
+    background-color: #ecfff2;
+    color: #000000;
+}
+.search-suggestion-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+}
+.search-suggestion-title{
+    font-weight: 600;
+    font-size: 14px;
+}
+.search-suggestion-meta{
+    font-size: 12px;
+    color: #2e8b57;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.search-suggestion-snippet{
+    margin-top: 3px;
+    font-size: 12px;
+    color: #555555;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.search-suggestion-empty{
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #555555;
+}
+
+/* ---------- Real-time уведомления об ответах ---------- */
+
+.realtime-answers-alert-box{
+    margin: 10px;
+}
+.realtime-answer-alert{
+    border: 2px solid #000000;
+    box-shadow: 4px 4px 0px -1px #000000;
+    margin-bottom: 0;
+}
+.realtime-answer-alert-link{
+    font-weight: 600;
+}
+@keyframes realtimeHighlight {
+    0% {
+        background-color: #d1e7dd;
+    }
+    100% {
+        background-color: transparent;
+    }
+}
+.realtime-answer-new{
+    animation: realtimeHighlight 2.2s ease-out;
 }

@@ -1,8 +1,11 @@
 from pathlib import Path
+import re
 import uuid
 
 from django.conf import settings
 from django.contrib.auth.models import User
+from django.contrib.postgres.indexes import GinIndex
+from django.contrib.postgres.search import SearchQuery, SearchRank, SearchVectorField
 from django.db import models
 from django.templatetags.static import static
 from django.urls import reverse
@@ -87,6 +90,28 @@ class QuestionQuerySet(models.QuerySet):
     def by_tag(self, tag):
         return self.new().filter(tags=tag)
 
+    def fulltext_search(self, raw_query):
+        """Полнотекстовый поиск по заголовку и тексту вопроса через GIN-индекс."""
+        tokens = [t for t in re.findall(r'[^\W_]+', raw_query or '', flags=re.UNICODE) if t]
+        if not tokens:
+            return self.none()
+
+        combined_query = None
+        for token in tokens[:10]:
+            token_query = (
+                SearchQuery(f'{token}:*', config='russian', search_type='raw')
+                | SearchQuery(f'{token}:*', config='simple', search_type='raw')
+            )
+            combined_query = (
+                token_query if combined_query is None else (combined_query & token_query)
+            )
+
+        return (
+            self.filter(search_vector=combined_query)
+            .annotate(search_rank=SearchRank(models.F('search_vector'), combined_query))
+            .order_by('-search_rank', '-rating', '-created_at', '-id')
+        )
+
 
 class QuestionManager(models.Manager.from_queryset(QuestionQuerySet)):
     pass
@@ -104,6 +129,7 @@ class Question(models.Model):
     # Денормализованные счётчики: чтобы списки не делали COUNT/SUM по миллионам строк.
     rating = models.IntegerField('рейтинг', default=0)
     answers_count = models.PositiveIntegerField('количество ответов', default=0)
+    search_vector = SearchVectorField('поисковый вектор', null=True, editable=False)
 
     objects = QuestionManager()
 
@@ -113,6 +139,7 @@ class Question(models.Model):
         indexes = [
             models.Index(fields=['-created_at', '-id'], name='question_new_idx'),
             models.Index(fields=['-rating', '-created_at', '-id'], name='question_best_idx'),
+            GinIndex(fields=['search_vector'], name='question_search_gin_idx'),
         ]
 
     def __str__(self):

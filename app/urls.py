@@ -13,6 +13,7 @@ urlpatterns = [
     path('tag/<str:tag_name>/', views.tag_questions, name='tag'),
     path('question/<int:question_id>/', views.question_details, name='question_details'),
     path('ask/', views.ask, name='ask'),
+    path('api/questions/search/', views.search_questions, name='question_search'),
     path('api/questions/vote/', views.question_vote, name='question_vote'),
     path('api/answers/vote/', views.answer_vote, name='answer_vote'),
     path('api/answers/correct/', views.mark_correct_answer, name='mark_correct_answer'),

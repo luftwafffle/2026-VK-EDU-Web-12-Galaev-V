@@ -1,14 +1,24 @@
+import logging
 import re
 
 from django import forms
-from django.core.cache import cache
 from django.db import transaction
 from django.db.models import F
 
 from core.forms import StyledFormMixin
 
-from .context_processors import SIDEBAR_CACHE_KEY
 from .models import Answer, AnswerLike, LikeValue, Question, QuestionLike, Tag
+from .tasks import publish_new_answer_to_centrifugo, send_new_answer_email
+
+logger = logging.getLogger(__name__)
+
+
+def _enqueue_new_answer_tasks(answer_id):
+    for task in (publish_new_answer_to_centrifugo, send_new_answer_email):
+        try:
+            task.delay(answer_id)
+        except Exception:
+            logger.exception('Не удалось поставить задачу %s в очередь для answer_id=%s', task.name, answer_id)
 
 
 class AskForm(StyledFormMixin, forms.ModelForm):
@@ -86,7 +96,6 @@ class AskForm(StyledFormMixin, forms.ModelForm):
                 question.save()
                 tag_objs = [Tag.objects.get_or_create(name=name)[0] for name in self.cleaned_data['tags']]
                 question.tags.set(tag_objs)
-                cache.delete(SIDEBAR_CACHE_KEY)
             return question
 
 
@@ -125,7 +134,8 @@ class AnswerForm(StyledFormMixin, forms.ModelForm):
                 Question.objects.filter(pk=self.question.pk).update(
                     answers_count=F('answers_count') + 1,
                 )
-                cache.delete(SIDEBAR_CACHE_KEY)
+                answer_id = answer.pk
+                transaction.on_commit(lambda: _enqueue_new_answer_tasks(answer_id))
             return answer
 
 
