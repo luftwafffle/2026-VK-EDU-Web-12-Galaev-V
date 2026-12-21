@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="static/css/bootstrap.min.css">
+    <script type="module" src="static/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="static/css/index.css">
+    <link rel="icon" href="static/img/favicon.ico">
+    <title>Quoi ? - Новый вопрос</title>
+</head>
+<body>
+    <header>
+        <a id="logo-link" href="index.html">
+        <h1 id="logo">Quoi ?</h1>
+        </a>
+        <div class="search">
+            <input type="search" placeholder="найдётся всё!">
+            <button>поиск</button>
+        </div>
+        <div class="header-ask-and-user">
+            
+            <div class="header-user-info">
+                <img class="header-user-pfp" src="static/img/pfp.jpg" alt="users pfp">
+                <div class="header-user-actions" >
+                    <span>Igor Babochkin</span>
+                    <div>
+                        <a href="settings.html">Settings</a>
+                        <a href="login.html">Log out</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <hr>
+
+    <main>
+        <div class="main-header">
+            <span id="questions-header">New Question</span>
+        </div>
+        <div class="central-area">
+            <form class="new-question-area" action="" method="post">
+                <div class="settings-row">
+                    <label for="title-input">Title</label>
+                    <input id="title-input" name="title" type="text" placeholder="Введите заголовок вопроса">
+                </div>
+                
+                <div class="settings-row">
+                    <label for="text-input">Text</label>
+                    <textarea id="text-input" name="text" placeholder="Введите текст вопроса"></textarea>
+                </div>
+
+                <div class="settings-row">
+                    <label for="tags-input">Tags</label>
+                    <input id="tags-input" name="tags" type="text" placeholder="Введите теги вопроса">
+                </div>
+
+                <div class="settings-row">
+                    <div class="label-spacer"></div>
+                    <div class="ask-button">
+                        <button type="submit">Спросить</button>
+                    </div>
+                </div>
+            </form>
+            <div class="sidebar">
+                <div class="tags">
+                    <div class="sidebar-header">Popular tags</div>
+                    <div class="sidebar-tags">
+                        <span class="tag"><a href="">грузинская кухня</a></span>
+                        <span class="tag"><a href="">python</a></span>
+                        <span class="tag"><a href="">SQL</a></span>
+                        <span class="tag"><a href="">котики</a></span>
+                        <span class="tag"><a href="">java</a></span>
+                        <span class="tag"><a href="">perl</a></span>
+                    </div>
+                </div>
+                <div class="members">
+                    <div class="sidebar-header">Best members</div>
+                    <div class="member"><a href="">Sultan Laguchev</a></div>
+                    <div class="member"><a href="">Queen Victoria</a></div>
+                    <div class="member"><a href="">Rhododendrhone</a></div>
+                    <div class="member"><a href="">Bob</a></div>
+                    <div class="member"><a href="">YetAnotherMember</a></div>
+                    
+                </div>
+            </div>
+        </div>
+        <!--  -->
+
+
+        
+    </main>
+    <footer>
+
+    </footer>
+</body>
+</html>
