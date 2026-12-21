@@ -206,9 +206,10 @@ CSRF_FAILURE_VIEW = 'core.views.csrf_failure'
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'static'
 STATICFILES_DIRS = [BASE_DIR / 'questions' / 'static']
+SERVE_STATIC = env_bool('SERVE_STATIC', 'True')
 
-MEDIA_URL = '/media/'
-MEDIA_ROOT = BASE_DIR / 'media'
+MEDIA_URL = '/uploads/'
+MEDIA_ROOT = BASE_DIR / 'uploads'
 
 DEFAULT_AVATAR = 'questions/img/pfp.jpg'
 AVATAR_MAX_SIZE_MB = 5

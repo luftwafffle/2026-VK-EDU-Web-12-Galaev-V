@@ -164,7 +164,7 @@ class AuthAndProfileTests(TestCase):
         self.assertNotIn('my_predictable_name', self.profile.avatar.name)
         self.assertTrue(Path(self.profile.avatar.path).is_file())
         self.assertTrue(str(self.profile.avatar.path).startswith(self.temp_media))
-        self.assertTrue(self.profile.avatar_url.startswith('/media/avatars/'))
+        self.assertTrue(self.profile.avatar_url.startswith('/uploads/avatars/'))
 
     def test_avatar_rejects_disallowed_extension_and_oversized_file(self):
         self.client.login(username='existing_user', password=self.password)
@@ -215,3 +215,92 @@ class AuthAndProfileTests(TestCase):
         self.assertEqual(response.status_code, 403)
         self.assertEqual(response['Content-Type'], 'application/json')
         self.assertFalse(response.json()['ok'])
+
+
+class SimpleWsgiAndServerConfigTests(TestCase):
+    def _call_wsgi(self, method='GET', query_string='', body=b'', content_type=''):
+        import simple_wsgi
+
+        captured = {}
+
+        def start_response(status, headers):
+            captured['status'] = status
+            captured['headers'] = dict(headers)
+
+        environ = {
+            'REQUEST_METHOD': method,
+            'PATH_INFO': '/',
+            'QUERY_STRING': query_string,
+            'CONTENT_LENGTH': str(len(body)),
+            'CONTENT_TYPE': content_type,
+            'wsgi.input': BytesIO(body),
+        }
+        chunks = simple_wsgi.application(environ, start_response)
+        text = b''.join(chunks).decode('utf-8')
+        return captured['status'], captured['headers'], text
+
+    def test_simple_wsgi_displays_get_and_post_urlencoded_params_and_escapes_html(self):
+        body = 'user=pupkin&role=student&xss=%3Cscript%3Ealert(1)%3C%2Fscript%3E'.encode('utf-8')
+        status, headers, html_text = self._call_wsgi(
+            method='POST',
+            query_string='tag=django&tag=nginx&page=2',
+            body=body,
+            content_type='application/x-www-form-urlencoded',
+        )
+        self.assertEqual(status, '200 OK')
+        self.assertIn('text/html', headers['Content-Type'])
+        self.assertIn('<code>tag</code> = <code>django</code>', html_text)
+        self.assertIn('<code>tag</code> = <code>nginx</code>', html_text)
+        self.assertIn('<code>page</code> = <code>2</code>', html_text)
+        self.assertIn('<code>user</code> = <code>pupkin</code>', html_text)
+        self.assertIn('<code>role</code> = <code>student</code>', html_text)
+        self.assertNotIn('<script>alert(1)</script>', html_text)
+        self.assertIn('&lt;script&gt;alert(1)&lt;/script&gt;', html_text)
+
+    def test_simple_wsgi_handles_multipart_and_empty_requests(self):
+        status_empty, _, empty_html = self._call_wsgi(method='GET')
+        self.assertEqual(status_empty, '200 OK')
+        self.assertEqual(empty_html.count('(нет параметров)'), 2)
+
+        boundary = '----WebKitFormBoundary7MA4YWxkTrZu0gW'
+        multipart_body = (
+            f'--{boundary}\r\n'
+            'Content-Disposition: form-data; name="title"\r\n\r\n'
+            'Привет WSGI\r\n'
+            f'--{boundary}\r\n'
+            'Content-Disposition: form-data; name="avatar"; filename="pic.jpg"\r\n'
+            'Content-Type: image/jpeg\r\n\r\n'
+            'JPEGDATA\r\n'
+            f'--{boundary}--\r\n'
+        ).encode('utf-8')
+        status_mp, _, mp_html = self._call_wsgi(
+            method='POST',
+            body=multipart_body,
+            content_type=f'multipart/form-data; boundary={boundary}',
+        )
+        self.assertEqual(status_mp, '200 OK')
+        self.assertIn('<code>title</code> = <code>Привет WSGI</code>', mp_html)
+        self.assertIn('<code>avatar</code> = <code>&lt;file: pic.jpg, 8 bytes&gt;</code>', mp_html)
+
+    def test_gunicorn_and_nginx_configs_match_hw6_requirements(self):
+        base_dir = Path(__file__).resolve().parent.parent
+
+        gunicorn_ns = {}
+        exec((base_dir / 'gunicorn.conf.py').read_text(encoding='utf-8'), gunicorn_ns)
+        self.assertEqual(gunicorn_ns['workers'], 2)
+        self.assertEqual(gunicorn_ns['wsgi_app'], 'app.wsgi:application')
+
+        simple_ns = {}
+        exec((base_dir / 'gunicorn_simple.conf.py').read_text(encoding='utf-8'), simple_ns)
+        self.assertIn('8081', simple_ns['bind'])
+        self.assertEqual(simple_ns['wsgi_app'], 'simple_wsgi:application')
+
+        nginx_conf_path = base_dir / 'nginx' / 'quoi.conf'
+        nginx_lines = nginx_conf_path.read_text(encoding='utf-8').splitlines()
+        self.assertLessEqual(len(nginx_lines), 50, 'Конфиг nginx не должен превышать 50 строк')
+        nginx_text = '\n'.join(nginx_lines)
+        self.assertIn('location ^~ /uploads/', nginx_text)
+        self.assertIn('upstream ', nginx_text)
+        self.assertIn('proxy_cache ', nginx_text)
+        self.assertIn('gzip on;', nginx_text)
+        self.assertIn('expires ', nginx_text)

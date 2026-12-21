@@ -13,6 +13,8 @@ env/
 db.sqlite3
 *.sqlite3
 media/
+uploads/*
+!uploads/.gitkeep
 /static/
 
 # переменные окружения: секреты в git не попадают, пример — в .env.example
