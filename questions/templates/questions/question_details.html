@@ -1,0 +1,83 @@
+{% extends 'questions/layout/base.html' %}
+{% load static %}
+
+{% block title %}{{ question.title }}{% endblock %}
+
+{% block extra_scripts %}
+<script defer src="{% static 'questions/js/centrifuge.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+<div class="questions">
+
+    {% include "questions/partials/question.html" %}
+
+    <div id="answers-header"><h2>Ответы</h2></div>
+    <div id="realtime-answers-alert-box" class="realtime-answers-alert-box"></div>
+    <div
+        class="answers"
+        id="question-answers-list"
+        data-centrifugo-ws-url="{{ centrifugo_ws_url }}"
+        data-centrifugo-token="{{ centrifugo_token }}"
+        data-centrifugo-channel="{{ centrifugo_channel }}"
+        data-question-id="{{ question.pk }}"
+        data-current-page="{{ page_obj.number }}"
+        data-is-authenticated="{{ user.is_authenticated|yesno:'1,0' }}"
+        data-is-question-author="{% if user.is_authenticated and user.id == question.author_id %}1{% else %}0{% endif %}"
+        data-default-avatar-url="{% static 'questions/img/pfp.jpg' %}"
+    >
+        {% for answer in page_obj %}
+            {% include "questions/partials/answer.html" %}
+        {% empty %}
+            <p class="empty-state">Пока нет ни одного ответа к этому вопросу</p>
+        {% endfor %}
+
+        {% include 'questions/partials/pagination.html' %}
+    </div>
+
+    {% if user.is_authenticated %}
+    <form method="post" action="{% url 'question_details' question.pk %}#answer-form" id="answer-form" class="users-answer" novalidate>
+        {% csrf_token %}
+        <div id="answers-header"><h2>Ваш ответ:</h2></div>
+
+        {% if form.non_field_errors %}
+        <div class="answer-form-errors">
+            {% for error in form.non_field_errors %}
+                <div class="wrong-password">{{ error }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {{ form.text }}
+        {% if form.text.errors %}
+        <div class="answer-form-errors">
+            {% for error in form.text.errors %}
+                <div class="wrong-password">{{ error }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="answer-button">
+            <button type="submit">Ответить</button>
+        </div>
+    </form>
+    {% else %}
+    <div class="users-answer users-answer-disabled" title="Войдите, чтобы оставить ответ">
+        <div id="answers-header"><h2>Ваш ответ:</h2></div>
+        <textarea
+            class="user-answer-textarea"
+            placeholder="Войдите в аккаунт, чтобы оставить ответ"
+            disabled
+            title="Войдите, чтобы оставить ответ"
+        ></textarea>
+        <div class="answer-button">
+            <button type="button" disabled title="Войдите, чтобы оставить ответ">Ответить</button>
+        </div>
+        <p class="unauth-hint">
+            <a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}">Войдите</a>
+            или <a href="{% url 'signup' %}">зарегистрируйтесь</a>, чтобы добавить ответ.
+        </p>
+    </div>
+    {% endif %}
+</div>
+{% endblock content %}

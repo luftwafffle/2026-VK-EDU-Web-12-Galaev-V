@@ -1,0 +1,114 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% if user.is_authenticated %}<meta name="csrf-token" content="{{ csrf_token }}">{% endif %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="{% static 'questions/css/index.css' %}">
+    <link rel="icon" href="{% static 'questions/img/favicon.ico' %}">
+    {% block extra_scripts %}{% endblock %}
+    <script defer src="{% static 'questions/js/main.js' %}"></script>
+    <title>Quoi ? - {% block title %}Главная страница{% endblock %}</title>
+</head>
+<body
+    data-question-vote-url="{% url 'question_vote' %}"
+    data-answer-vote-url="{% url 'answer_vote' %}"
+    data-correct-answer-url="{% url 'mark_correct_answer' %}"
+    data-question-search-url="{% url 'question_search' %}"
+    data-login-url="{% url 'login' %}"
+>
+    <header>
+        <a id="logo-link" href="{% url 'index' %}">
+            <h1 id="logo">Quoi ?</h1>
+        </a>
+        <div class="search" id="header-search">
+            <div class="search-input-wrap">
+                <input
+                    type="search"
+                    id="header-search-input"
+                    placeholder="найдётся всё!"
+                    autocomplete="off"
+                    aria-label="Поиск вопросов"
+                    aria-autocomplete="list"
+                    aria-controls="search-suggestions"
+                >
+                <div id="search-suggestions" class="search-suggestions" role="listbox" hidden></div>
+            </div>
+            <button type="button" id="header-search-btn">поиск</button>
+        </div>
+        {% if user.is_authenticated %}
+        <div class="header-ask-and-user">
+            <div class="ask-button">
+                <a href="{% url 'ask' %}"><button type="button">Спросить</button></a>
+            </div>
+
+            <div class="header-user-info">
+                <img class="header-user-pfp" src="{% if user.profile %}{{ user.profile.avatar_url }}{% else %}{% static 'questions/img/pfp.jpg' %}{% endif %}" alt="users pfp">
+                <div class="header-user-actions">
+                    <span>{% if user.profile %}{{ user.profile.display_name }}{% else %}{{ user.username }}{% endif %}</span>
+                    <div class="header-links">
+                        <a href="{% url 'profile' %}">Settings</a>
+                        <form method="post" action="{% url 'logout' %}" class="logout-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                            <button type="submit" class="logout-btn">Log out</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="header-ask-and-user">
+            <div class="ask-button" title="Войдите, чтобы задать вопрос">
+                <button type="button" disabled title="Войдите, чтобы задать вопрос">Спросить</button>
+            </div>
+
+            <div class="header-user-info">
+                <div class="header-user-actions">
+                    <div class="header-links">
+                        <a href="{% url 'signup' %}">Sign up</a>
+                        <a href="{% url 'login' %}{% if request.resolver_match.url_name != 'login' and request.resolver_match.url_name != 'signup' %}?next={{ request.get_full_path|urlencode }}{% endif %}">Log in</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </header>
+    <hr>
+
+    <main>
+        {% block questions-header %}
+        {% endblock %}
+        <div class="central-area">
+            {% block content %}
+            {% endblock %}
+            <div class="sidebar">
+                <div class="tags">
+                    <div class="sidebar-header">Popular tags</div>
+                    {% for tag in popular_tags %}
+                    <span class="tag"><a href="{{ tag.get_absolute_url }}">{{ tag.name }}</a></span>
+                    {% empty %}
+                    <span>Пока нет ни одного тега</span>
+                    {% endfor %}
+                </div>
+                <div class="members">
+                    <div class="sidebar-header">Best members</div>
+                    {% for member in best_members %}
+                    <div class="member"><a href="#">{% if member.profile %}{{ member.profile.display_name }}{% else %}{{ member.username }}{% endif %}</a></div>
+                    {% empty %}
+                    <div>Пока нет ни одного участника</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="ajax-toast-container" class="ajax-toast-container" aria-live="polite"></div>
+
+    <footer></footer>
+</body>
+</html>

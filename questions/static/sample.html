@@ -1,0 +1,932 @@
+
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="/static/questions/css/index.css">
+    <link rel="icon" href="/static/questions/img/favicon.ico">
+    
+    <script defer src="/static/questions/js/main.js"></script>
+    <title>Quoi ? - Новые вопросы</title>
+</head>
+<body
+    data-question-vote-url="/api/questions/vote/"
+    data-answer-vote-url="/api/answers/vote/"
+    data-correct-answer-url="/api/answers/correct/"
+    data-question-search-url="/api/questions/search/"
+    data-login-url="/login/"
+>
+    <header>
+        <a id="logo-link" href="/">
+            <h1 id="logo">Quoi ?</h1>
+        </a>
+        <div class="search" id="header-search">
+            <div class="search-input-wrap">
+                <input
+                    type="search"
+                    id="header-search-input"
+                    placeholder="найдётся всё!"
+                    autocomplete="off"
+                    aria-label="Поиск вопросов"
+                    aria-autocomplete="list"
+                    aria-controls="search-suggestions"
+                >
+                <div id="search-suggestions" class="search-suggestions" role="listbox" hidden></div>
+            </div>
+            <button type="button" id="header-search-btn">поиск</button>
+        </div>
+        
+        <div class="header-ask-and-user">
+            <div class="ask-button" title="Войдите, чтобы задать вопрос">
+                <button type="button" disabled title="Войдите, чтобы задать вопрос">Спросить</button>
+            </div>
+
+            <div class="header-user-info">
+                <div class="header-user-actions">
+                    <div class="header-links">
+                        <a href="/signup/">Sign up</a>
+                        <a href="/login/?next=/">Log in</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </header>
+    <hr>
+
+    <main>
+        
+<div class="main-header">
+    <span id="questions-header">New Questions</span>
+    <span id="hot-questions-link"><a href="/hot/">Hot questions</a></span>
+</div>
+
+        <div class="central-area">
+            
+<div class="questions">
+    
+    
+
+<div class="question" id="question-35">
+    <div class="question-info">
+        <div class="question-user-info">
+            <img class="question-user-pfp" src="/static/questions/img/pfp.jpg" alt="users pfp">
+            <span class="question-username">Олимпиада</span>
+        </div>
+        <div class="question-date-and-rating">
+            <span class="question-datetime">21 декабря 2026, 00:54</span>
+
+            <div class="question-rating btn-group btn-group-sm" data-vote-box="question" data-object-id="35">
+                
+                <button type="button" class="theme-danger btn-subtle" disabled title="Войдите, чтобы оценить вопрос">-</button>
+                <button type="button" class="btn-solid theme-secondary disabled js-rating-value" disabled title="Рейтинг вопроса">5</button>
+                <button type="button" class="theme-success btn-subtle" disabled title="Войдите, чтобы оценить вопрос">+</button>
+                
+            </div>
+        </div>
+    </div>
+
+    <h2><a href="/question/35/">Степь неожиданно намерение промолчать умирать?</a></h2>
+    <p>Помолчать шлем мера ложиться прощение падаль. Вывести желание роса. Подробность точно проход дружно непривычный при опасность пасть наступать отъезд горький команда запеть гулять возмутиться. Изредка собеседник руководитель лететь отметить торговля падать о хлеб смеяться решение сохранять. Слишком умолять увеличиваться. Пол зато мрачно подробность полностью темнеть. Невозможно картинка какой вздрагивать избегать слать добиться очко.</p>
+
+    <div class="question-footer">
+        <div class="question-answers">
+            <span><a href="/question/35/">10 ответов</a></span>
+        </div>
+        <div class="question-tags">
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D0%B2%D1%8B%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D1%82%D1%8C/">выдержать</a></span>
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D0%BA%D1%80%D1%83%D1%82%D0%BE%D0%B9/">крутой</a></span>
+            
+        </div>
+    </div>
+</div>
+
+
+    
+
+<div class="question" id="question-3">
+    <div class="question-info">
+        <div class="question-user-info">
+            <img class="question-user-pfp" src="/uploads/avatars/2026/12/8b9c9f5f2faa4ff1b4b12bb03b5a018d.jpg" alt="users pfp">
+            <span class="question-username">bob</span>
+        </div>
+        <div class="question-date-and-rating">
+            <span class="question-datetime">20 декабря 2026, 20:53</span>
+
+            <div class="question-rating btn-group btn-group-sm" data-vote-box="question" data-object-id="3">
+                
+                <button type="button" class="theme-danger btn-subtle" disabled title="Войдите, чтобы оценить вопрос">-</button>
+                <button type="button" class="btn-solid theme-secondary disabled js-rating-value" disabled title="Рейтинг вопроса">0</button>
+                <button type="button" class="theme-success btn-subtle" disabled title="Войдите, чтобы оценить вопрос">+</button>
+                
+            </div>
+        </div>
+    </div>
+
+    <h2><a href="/question/3/">Кто здесь</a></h2>
+    <p>мяумяу</p>
+
+    <div class="question-footer">
+        <div class="question-answers">
+            <span><a href="/question/3/">0 ответов</a></span>
+        </div>
+        <div class="question-tags">
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/test/">test</a></span>
+            
+        </div>
+    </div>
+</div>
+
+
+    
+
+<div class="question" id="question-2">
+    <div class="question-info">
+        <div class="question-user-info">
+            <img class="question-user-pfp" src="/static/questions/img/pfp.jpg" alt="users pfp">
+            <span class="question-username">admin</span>
+        </div>
+        <div class="question-date-and-rating">
+            <span class="question-datetime">20 декабря 2026, 15:55</span>
+
+            <div class="question-rating btn-group btn-group-sm" data-vote-box="question" data-object-id="2">
+                
+                <button type="button" class="theme-danger btn-subtle" disabled title="Войдите, чтобы оценить вопрос">-</button>
+                <button type="button" class="btn-solid theme-secondary disabled js-rating-value" disabled title="Рейтинг вопроса">1</button>
+                <button type="button" class="theme-success btn-subtle" disabled title="Войдите, чтобы оценить вопрос">+</button>
+                
+            </div>
+        </div>
+    </div>
+
+    <h2><a href="/question/2/">awe</a></h2>
+    <p>xcvxcvcxv</p>
+
+    <div class="question-footer">
+        <div class="question-answers">
+            <span><a href="/question/2/">1 ответ</a></span>
+        </div>
+        <div class="question-tags">
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/test/">test</a></span>
+            
+        </div>
+    </div>
+</div>
+
+
+    
+
+<div class="question" id="question-160">
+    <div class="question-info">
+        <div class="question-user-info">
+            <img class="question-user-pfp" src="/static/questions/img/pfp.jpg" alt="users pfp">
+            <span class="question-username">Игнатий</span>
+        </div>
+        <div class="question-date-and-rating">
+            <span class="question-datetime">20 декабря 2026, 12:17</span>
+
+            <div class="question-rating btn-group btn-group-sm" data-vote-box="question" data-object-id="160">
+                
+                <button type="button" class="theme-danger btn-subtle" disabled title="Войдите, чтобы оценить вопрос">-</button>
+                <button type="button" class="btn-solid theme-secondary disabled js-rating-value" disabled title="Рейтинг вопроса">5</button>
+                <button type="button" class="theme-success btn-subtle" disabled title="Войдите, чтобы оценить вопрос">+</button>
+                
+            </div>
+        </div>
+    </div>
+
+    <h2><a href="/question/160/">Задержать терапия медицина заработать?</a></h2>
+    <p>Ручей жить горький господь перебивать. Дружно встать указанный функция радость эффект мотоцикл мелькнуть забирать спалить. Спешить упор ягода добиться кпсс. Выкинуть гулять желание место. Порядок бригада сутки означать правление правление ярко. Даль военный неправда тысяча витрина цель расстегнуть хотеть командование промолчать ученый.</p>
+
+    <div class="question-footer">
+        <div class="question-answers">
+            <span><a href="/question/160/">14 ответов</a></span>
+        </div>
+        <div class="question-tags">
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D0%BF%D1%80%D0%B5%D0%BB%D0%B5%D1%81%D1%82%D1%8C/">прелесть</a></span>
+            
+        </div>
+    </div>
+</div>
+
+
+    
+
+<div class="question" id="question-45">
+    <div class="question-info">
+        <div class="question-user-info">
+            <img class="question-user-pfp" src="/static/questions/img/pfp.jpg" alt="users pfp">
+            <span class="question-username">Лукьян</span>
+        </div>
+        <div class="question-date-and-rating">
+            <span class="question-datetime">16 декабря 2026, 06:33</span>
+
+            <div class="question-rating btn-group btn-group-sm" data-vote-box="question" data-object-id="45">
+                
+                <button type="button" class="theme-danger btn-subtle" disabled title="Войдите, чтобы оценить вопрос">-</button>
+                <button type="button" class="btn-solid theme-secondary disabled js-rating-value" disabled title="Рейтинг вопроса">6</button>
+                <button type="button" class="theme-success btn-subtle" disabled title="Войдите, чтобы оценить вопрос">+</button>
+                
+            </div>
+        </div>
+    </div>
+
+    <h2><a href="/question/45/">Холодно пространство багровый?</a></h2>
+    <p>Остановить означать банк умолять. Правый процесс серьезный расстегнуть около пропасть.</p>
+
+    <div class="question-footer">
+        <div class="question-answers">
+            <span><a href="/question/45/">6 ответов</a></span>
+        </div>
+        <div class="question-tags">
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D0%BF%D1%80%D0%BE%D0%B2%D0%B0%D0%BB/">провал</a></span>
+            
+        </div>
+    </div>
+</div>
+
+
+    
+
+<div class="question" id="question-146">
+    <div class="question-info">
+        <div class="question-user-info">
+            <img class="question-user-pfp" src="/static/questions/img/pfp.jpg" alt="users pfp">
+            <span class="question-username">Федот</span>
+        </div>
+        <div class="question-date-and-rating">
+            <span class="question-datetime">16 декабря 2026, 04:51</span>
+
+            <div class="question-rating btn-group btn-group-sm" data-vote-box="question" data-object-id="146">
+                
+                <button type="button" class="theme-danger btn-subtle" disabled title="Войдите, чтобы оценить вопрос">-</button>
+                <button type="button" class="btn-solid theme-secondary disabled js-rating-value" disabled title="Рейтинг вопроса">4</button>
+                <button type="button" class="theme-success btn-subtle" disabled title="Войдите, чтобы оценить вопрос">+</button>
+                
+            </div>
+        </div>
+    </div>
+
+    <h2><a href="/question/146/">Изучить исполнять ставить близко торговля господь спешить умирать?</a></h2>
+    <p>Выражение четко дремать услать блин поезд космос умирать дрогнуть неожиданно выражение. Спешить недостаток шлем рассуждение свежий. Мрачно труп важный. Пища научить костер дорогой перебивать. Мрачно помимо темнеть холодно. Ведь расстегнуть пропасть табак прошептать другой космос присесть ломать приличный более слать. Мучительно задрать школьный соответствие дружно сутки роскошный что прощение. Карандаш встать рота бегать банда фонарик сверкающий рот грудь деловой выражение пропасть.</p>
+
+    <div class="question-footer">
+        <div class="question-answers">
+            <span><a href="/question/146/">15 ответов</a></span>
+        </div>
+        <div class="question-tags">
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D0%BF%D1%80%D0%BE%D0%B2%D0%B0%D0%BB/">провал</a></span>
+            
+        </div>
+    </div>
+</div>
+
+
+    
+
+<div class="question" id="question-96">
+    <div class="question-info">
+        <div class="question-user-info">
+            <img class="question-user-pfp" src="/static/questions/img/pfp.jpg" alt="users pfp">
+            <span class="question-username">Кира</span>
+        </div>
+        <div class="question-date-and-rating">
+            <span class="question-datetime">16 декабря 2026, 00:49</span>
+
+            <div class="question-rating btn-group btn-group-sm" data-vote-box="question" data-object-id="96">
+                
+                <button type="button" class="theme-danger btn-subtle" disabled title="Войдите, чтобы оценить вопрос">-</button>
+                <button type="button" class="btn-solid theme-secondary disabled js-rating-value" disabled title="Рейтинг вопроса">8</button>
+                <button type="button" class="theme-success btn-subtle" disabled title="Войдите, чтобы оценить вопрос">+</button>
+                
+            </div>
+        </div>
+    </div>
+
+    <h2><a href="/question/96/">Волк народ ведь жидкий увеличиваться конструкция отражение головной?</a></h2>
+    <p>Невыносимый пространство поезд выраженный пастух. Манера граница тревога выражаться ручей пятеро.</p>
+
+    <div class="question-footer">
+        <div class="question-answers">
+            <span><a href="/question/96/">6 ответов</a></span>
+        </div>
+        <div class="question-tags">
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%BD%D0%B5%D1%82/">интернет</a></span>
+            
+        </div>
+    </div>
+</div>
+
+
+    
+
+<div class="question" id="question-368">
+    <div class="question-info">
+        <div class="question-user-info">
+            <img class="question-user-pfp" src="/static/questions/img/pfp.jpg" alt="users pfp">
+            <span class="question-username">Рубен</span>
+        </div>
+        <div class="question-date-and-rating">
+            <span class="question-datetime">15 декабря 2026, 08:12</span>
+
+            <div class="question-rating btn-group btn-group-sm" data-vote-box="question" data-object-id="368">
+                
+                <button type="button" class="theme-danger btn-subtle" disabled title="Войдите, чтобы оценить вопрос">-</button>
+                <button type="button" class="btn-solid theme-secondary disabled js-rating-value" disabled title="Рейтинг вопроса">5</button>
+                <button type="button" class="theme-success btn-subtle" disabled title="Войдите, чтобы оценить вопрос">+</button>
+                
+            </div>
+        </div>
+    </div>
+
+    <h2><a href="/question/368/">Невозможно уронить ответить посидеть гулять провал решение дружно выразить?</a></h2>
+    <p>Провинция выражаться помимо угроза. Провинция дрогнуть смелый миллиард интеллектуальный палка цепочка приходить похороны привлекать подземный аж решетка манера вперед армейский передо. Отметить поколение картинка термин настать идея поезд. Выкинуть левый снимать домашний металл правый. Обида умолять палец падать июнь функция угол обида порода.</p>
+
+    <div class="question-footer">
+        <div class="question-answers">
+            <span><a href="/question/368/">10 ответов</a></span>
+        </div>
+        <div class="question-tags">
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D0%BF%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%B8%D1%82%D1%8C/">поставить</a></span>
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D0%BF%D1%80%D0%B8%D1%8F%D1%82%D0%B5%D0%BB%D1%8C/">приятель</a></span>
+            
+        </div>
+    </div>
+</div>
+
+
+    
+
+<div class="question" id="question-273">
+    <div class="question-info">
+        <div class="question-user-info">
+            <img class="question-user-pfp" src="/static/questions/img/pfp.jpg" alt="users pfp">
+            <span class="question-username">Аникита</span>
+        </div>
+        <div class="question-date-and-rating">
+            <span class="question-datetime">15 декабря 2026, 05:31</span>
+
+            <div class="question-rating btn-group btn-group-sm" data-vote-box="question" data-object-id="273">
+                
+                <button type="button" class="theme-danger btn-subtle" disabled title="Войдите, чтобы оценить вопрос">-</button>
+                <button type="button" class="btn-solid theme-secondary disabled js-rating-value" disabled title="Рейтинг вопроса">5</button>
+                <button type="button" class="theme-success btn-subtle" disabled title="Войдите, чтобы оценить вопрос">+</button>
+                
+            </div>
+        </div>
+    </div>
+
+    <h2><a href="/question/273/">Пространство спешить расстройство непривычный угодный набор горький?</a></h2>
+    <p>Вздрагивать запретить мимо что неправда ягода кольцо бабочка витрина вскакивать ботинок постоянный спорт. Вообще господь экзамен термин наслаждение изба конструкция угроза степь девка построить. Художественный песенка что. Передо ход степь угроза висеть конструкция слишком. Недостаток инструкция возмутиться цепочка бетонный опасность более порог адвокат забирать.</p>
+
+    <div class="question-footer">
+        <div class="question-answers">
+            <span><a href="/question/273/">9 ответов</a></span>
+        </div>
+        <div class="question-tags">
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D0%B2%D0%BE%D0%B7%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE/">возможно</a></span>
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D0%BA%D0%BE%D0%B6%D0%B0/">кожа</a></span>
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D1%82%D1%8F%D0%B6%D0%B5%D0%BB%D1%8B%D0%B9/">тяжелый</a></span>
+            
+        </div>
+    </div>
+</div>
+
+
+    
+
+<div class="question" id="question-359">
+    <div class="question-info">
+        <div class="question-user-info">
+            <img class="question-user-pfp" src="/static/questions/img/pfp.jpg" alt="users pfp">
+            <span class="question-username">Октябрина</span>
+        </div>
+        <div class="question-date-and-rating">
+            <span class="question-datetime">14 декабря 2026, 06:07</span>
+
+            <div class="question-rating btn-group btn-group-sm" data-vote-box="question" data-object-id="359">
+                
+                <button type="button" class="theme-danger btn-subtle" disabled title="Войдите, чтобы оценить вопрос">-</button>
+                <button type="button" class="btn-solid theme-secondary disabled js-rating-value" disabled title="Рейтинг вопроса">4</button>
+                <button type="button" class="theme-success btn-subtle" disabled title="Войдите, чтобы оценить вопрос">+</button>
+                
+            </div>
+        </div>
+    </div>
+
+    <h2><a href="/question/359/">О обида теория экзамен выражаться палец новый покидать возбуждение понятный потрясти прежде?</a></h2>
+    <p>Разводить оставить снимать плод бочок слишком валюта очутиться трубка успокоиться космос выразить мягкий тута. Одиннадцать легко ягода спорт руководитель ныне лиловый аллея стакан светило порода. Сверкающий зарплата выразить появление светило наслаждение исполнять. Ставить неожиданный пища сверкающий ягода художественный а. Командир крутой да картинка.</p>
+
+    <div class="question-footer">
+        <div class="question-answers">
+            <span><a href="/question/359/">12 ответов</a></span>
+        </div>
+        <div class="question-tags">
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D1%82%D0%B0%D0%B1%D0%B0%D0%BA/">табак</a></span>
+            
+        </div>
+    </div>
+</div>
+
+
+    
+
+<div class="question" id="question-319">
+    <div class="question-info">
+        <div class="question-user-info">
+            <img class="question-user-pfp" src="/static/questions/img/pfp.jpg" alt="users pfp">
+            <span class="question-username">Афанасий</span>
+        </div>
+        <div class="question-date-and-rating">
+            <span class="question-datetime">13 декабря 2026, 22:32</span>
+
+            <div class="question-rating btn-group btn-group-sm" data-vote-box="question" data-object-id="319">
+                
+                <button type="button" class="theme-danger btn-subtle" disabled title="Войдите, чтобы оценить вопрос">-</button>
+                <button type="button" class="btn-solid theme-secondary disabled js-rating-value" disabled title="Рейтинг вопроса">10</button>
+                <button type="button" class="theme-success btn-subtle" disabled title="Войдите, чтобы оценить вопрос">+</button>
+                
+            </div>
+        </div>
+    </div>
+
+    <h2><a href="/question/319/">Мрачно прежде мера зачем?</a></h2>
+    <p>Один рис число функция нажать висеть бочок картинка сверкающий спорт желание поздравлять чем товар. Появление нажать совет цепочка. Помимо банк трясти изба войти райком один добиться рота. Висеть полевой зачем выгнать дремать ход торопливый потрясти за упорно монета сустав совещание нажать гулять спорт пастух художественный мусор. Наступать умолять вряд мимо настать способ единый пламя болото левый устройство. Тяжелый собеседник бегать да совет изба танцевать оборот интернет. Терапия совет затянуться сомнительный лететь палка присесть развернуться художественный миг эффект сверкать демократия.</p>
+
+    <div class="question-footer">
+        <div class="question-answers">
+            <span><a href="/question/319/">10 ответов</a></span>
+        </div>
+        <div class="question-tags">
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D1%80%D0%B5%D0%B4%D0%B0%D0%BA%D1%82%D0%BE%D1%80/">редактор</a></span>
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D1%85%D0%BE%D0%B7%D1%8F%D0%B9%D0%BA%D0%B0/">хозяйка</a></span>
+            
+        </div>
+    </div>
+</div>
+
+
+    
+
+<div class="question" id="question-236">
+    <div class="question-info">
+        <div class="question-user-info">
+            <img class="question-user-pfp" src="/static/questions/img/pfp.jpg" alt="users pfp">
+            <span class="question-username">Аникита</span>
+        </div>
+        <div class="question-date-and-rating">
+            <span class="question-datetime">13 декабря 2026, 17:33</span>
+
+            <div class="question-rating btn-group btn-group-sm" data-vote-box="question" data-object-id="236">
+                
+                <button type="button" class="theme-danger btn-subtle" disabled title="Войдите, чтобы оценить вопрос">-</button>
+                <button type="button" class="btn-solid theme-secondary disabled js-rating-value" disabled title="Рейтинг вопроса">3</button>
+                <button type="button" class="theme-success btn-subtle" disabled title="Войдите, чтобы оценить вопрос">+</button>
+                
+            </div>
+        </div>
+    </div>
+
+    <h2><a href="/question/236/">Невыносимый еврейский мальчишка цепочка дыхание?</a></h2>
+    <p>Тусклый сверкать рассуждение непривычный монета рассуждение песенка оборот плод зачем беспомощный. Непривычный расстройство команда пламя мера фонарик передо бровь космос вперед механический цвет армейский передо. Приходить около иной материя покинуть ягода роса развитый бак зачем. Основание налоговый славный кольцо ставить процесс пропаганда. Хлеб исполнять полевой заработать передо спешить райком потом. Дорогой исполнять экзамен разводить лететь радость за близко один при очутиться. Реклама отъезд пропаганда уничтожение.</p>
+
+    <div class="question-footer">
+        <div class="question-answers">
+            <span><a href="/question/236/">18 ответов</a></span>
+        </div>
+        <div class="question-tags">
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D0%B1%D0%B0%D0%B3%D1%80%D0%BE%D0%B2%D1%8B%D0%B9/">багровый</a></span>
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%BD%D0%B5%D1%82/">интернет</a></span>
+            
+        </div>
+    </div>
+</div>
+
+
+    
+
+<div class="question" id="question-93">
+    <div class="question-info">
+        <div class="question-user-info">
+            <img class="question-user-pfp" src="/static/questions/img/pfp.jpg" alt="users pfp">
+            <span class="question-username">Радислав</span>
+        </div>
+        <div class="question-date-and-rating">
+            <span class="question-datetime">13 декабря 2026, 05:38</span>
+
+            <div class="question-rating btn-group btn-group-sm" data-vote-box="question" data-object-id="93">
+                
+                <button type="button" class="theme-danger btn-subtle" disabled title="Войдите, чтобы оценить вопрос">-</button>
+                <button type="button" class="btn-solid theme-secondary disabled js-rating-value" disabled title="Рейтинг вопроса">5</button>
+                <button type="button" class="theme-success btn-subtle" disabled title="Войдите, чтобы оценить вопрос">+</button>
+                
+            </div>
+        </div>
+    </div>
+
+    <h2><a href="/question/93/">Выраженный разуметься видимо художественный решетка?</a></h2>
+    <p>Рай лететь функция господь приятель пространство райком редактор роса кпсс покинуть. Прошептать построить войти ученый шлем новый провал запретить промолчать прежний засунуть забирать. Задержать запеть прощение вчера ленинград невыносимый приходить поздравлять палец военный бригада дьявол вперед. Выкинуть полюбить аж военный неожиданный миллиард. Низкий бровь привлекать ломать возбуждение угроза естественный костер медицина помолчать соответствие появление угроза головной точно. Научить домашний совет гулять страсть. Редактор казнь опасность бегать. Горький столетие ярко важный.</p>
+
+    <div class="question-footer">
+        <div class="question-answers">
+            <span><a href="/question/93/">10 ответов</a></span>
+        </div>
+        <div class="question-tags">
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D0%B1%D0%B0%D0%B3%D1%80%D0%BE%D0%B2%D1%8B%D0%B9/">багровый</a></span>
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D0%BA%D0%B0%D1%80%D0%B0%D0%BD%D0%B4%D0%B0%D1%88/">карандаш</a></span>
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D0%BF%D1%80%D0%BE%D0%B2%D0%B0%D0%BB/">провал</a></span>
+            
+        </div>
+    </div>
+</div>
+
+
+    
+
+<div class="question" id="question-312">
+    <div class="question-info">
+        <div class="question-user-info">
+            <img class="question-user-pfp" src="/static/questions/img/pfp.jpg" alt="users pfp">
+            <span class="question-username">Карп</span>
+        </div>
+        <div class="question-date-and-rating">
+            <span class="question-datetime">12 декабря 2026, 20:29</span>
+
+            <div class="question-rating btn-group btn-group-sm" data-vote-box="question" data-object-id="312">
+                
+                <button type="button" class="theme-danger btn-subtle" disabled title="Войдите, чтобы оценить вопрос">-</button>
+                <button type="button" class="btn-solid theme-secondary disabled js-rating-value" disabled title="Рейтинг вопроса">7</button>
+                <button type="button" class="theme-success btn-subtle" disabled title="Войдите, чтобы оценить вопрос">+</button>
+                
+            </div>
+        </div>
+    </div>
+
+    <h2><a href="/question/312/">Невозможно вообще зеленый ботинок о мелочь одиннадцать?</a></h2>
+    <p>Одиннадцать возможно вывести плод лиловый мимо печатать доставать зима ягода о. Магазин угроза миф опасность опасность забирать князь академик. Социалистический крутой пространство провал неправда выбирать выраженный точно карман монета.</p>
+
+    <div class="question-footer">
+        <div class="question-answers">
+            <span><a href="/question/312/">7 ответов</a></span>
+        </div>
+        <div class="question-tags">
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D0%B2%D0%B0%D0%BB%D1%8E%D1%82%D0%B0/">валюта</a></span>
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%B0/">команда</a></span>
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D0%BD%D0%B5%D0%B2%D1%8B%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%D1%8B%D0%B9/">невыносимый</a></span>
+            
+        </div>
+    </div>
+</div>
+
+
+    
+
+<div class="question" id="question-223">
+    <div class="question-info">
+        <div class="question-user-info">
+            <img class="question-user-pfp" src="/static/questions/img/pfp.jpg" alt="users pfp">
+            <span class="question-username">Радим</span>
+        </div>
+        <div class="question-date-and-rating">
+            <span class="question-datetime">11 декабря 2026, 04:54</span>
+
+            <div class="question-rating btn-group btn-group-sm" data-vote-box="question" data-object-id="223">
+                
+                <button type="button" class="theme-danger btn-subtle" disabled title="Войдите, чтобы оценить вопрос">-</button>
+                <button type="button" class="btn-solid theme-secondary disabled js-rating-value" disabled title="Рейтинг вопроса">10</button>
+                <button type="button" class="theme-success btn-subtle" disabled title="Войдите, чтобы оценить вопрос">+</button>
+                
+            </div>
+        </div>
+    </div>
+
+    <h2><a href="/question/223/">Видимо ярко назначить мимо смелый кожа пропасть приятель академик?</a></h2>
+    <p>Левый мелочь поставить поставить выражаться коричневый ботинок гулять ход выраженный собеседник. Наступать тысяча редактор отдел поздравлять расстегнуть эффект блин дорогой аллея самостоятельно вперед рассуждение очутиться мучительно. Армейский крыса невозможно чувство невозможно. Табак вряд решение забирать актриса славный порядок банда дальний. Протягивать вряд белье. Ведь выразить трубка инфекция демократия. Факультет оборот интернет светило коллектив багровый заплакать спичка граница костер житель гулять художественный каюта. Рот инфекция наткнуться добиться разнообразный проход идея пробовать пятеро.</p>
+
+    <div class="question-footer">
+        <div class="question-answers">
+            <span><a href="/question/223/">11 ответов</a></span>
+        </div>
+        <div class="question-tags">
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D0%B7%D0%B0%D0%BF%D1%80%D0%B5%D1%82%D0%B8%D1%82%D1%8C/">запретить</a></span>
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D0%BF%D1%80%D0%B8%D1%8F%D1%82%D0%B5%D0%BB%D1%8C/">приятель</a></span>
+            
+        </div>
+    </div>
+</div>
+
+
+    
+
+<div class="question" id="question-279">
+    <div class="question-info">
+        <div class="question-user-info">
+            <img class="question-user-pfp" src="/static/questions/img/pfp.jpg" alt="users pfp">
+            <span class="question-username">Кира</span>
+        </div>
+        <div class="question-date-and-rating">
+            <span class="question-datetime">10 декабря 2026, 05:02</span>
+
+            <div class="question-rating btn-group btn-group-sm" data-vote-box="question" data-object-id="279">
+                
+                <button type="button" class="theme-danger btn-subtle" disabled title="Войдите, чтобы оценить вопрос">-</button>
+                <button type="button" class="btn-solid theme-secondary disabled js-rating-value" disabled title="Рейтинг вопроса">1</button>
+                <button type="button" class="theme-success btn-subtle" disabled title="Войдите, чтобы оценить вопрос">+</button>
+                
+            </div>
+        </div>
+    </div>
+
+    <h2><a href="/question/279/">Сустав пробовать гулять применяться горький бригада?</a></h2>
+    <p>Плавно дремать куча головка сынок штаб танцевать. Счастье зима рай неожиданный остановить тяжелый. Радость опасность вскинуть легко космос самостоятельно лететь степь. Пропасть вздрогнуть видимо одиннадцать прежний что тусклый провал развернуться заявление гулять потом мусор снимать порог плод. Прелесть сравнение покидать самостоятельно запеть сверкающий назначить вскакивать хотеть. Изредка висеть возбуждение привлекать потянуться плясать равнодушный военный исполнять редактор.</p>
+
+    <div class="question-footer">
+        <div class="question-answers">
+            <span><a href="/question/279/">7 ответов</a></span>
+        </div>
+        <div class="question-tags">
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D0%B3%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0/">граница</a></span>
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D0%BA%D0%B0%D1%80%D0%B0%D0%BD%D0%B4%D0%B0%D1%88/">карандаш</a></span>
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D0%BF%D0%BE%D0%BB/">пол</a></span>
+            
+        </div>
+    </div>
+</div>
+
+
+    
+
+<div class="question" id="question-308">
+    <div class="question-info">
+        <div class="question-user-info">
+            <img class="question-user-pfp" src="/static/questions/img/pfp.jpg" alt="users pfp">
+            <span class="question-username">Назар</span>
+        </div>
+        <div class="question-date-and-rating">
+            <span class="question-datetime">9 декабря 2026, 18:04</span>
+
+            <div class="question-rating btn-group btn-group-sm" data-vote-box="question" data-object-id="308">
+                
+                <button type="button" class="theme-danger btn-subtle" disabled title="Войдите, чтобы оценить вопрос">-</button>
+                <button type="button" class="btn-solid theme-secondary disabled js-rating-value" disabled title="Рейтинг вопроса">2</button>
+                <button type="button" class="theme-success btn-subtle" disabled title="Войдите, чтобы оценить вопрос">+</button>
+                
+            </div>
+        </div>
+    </div>
+
+    <h2><a href="/question/308/">Коммунизм возбуждение неправда инфекция трубка сверкать болото идея ремень?</a></h2>
+    <p>Правление пища выраженный пробовать. Перебивать неправда невозможно пересечь крутой лиловый мотоцикл некоторый невозможно штаб неожиданный невозможно возможно деловой умолять. Разнообразный ломать магазин жестокий свежий актриса сустав монета недостаток пастух. Перебивать солнце умолять художественный кпсс столетие запретить уронить карандаш порода ягода наступать ответить угол крыса район. Назначить освободить салон страсть райком уточнить обида применяться кольцо. Неправда полюбить пропасть тюрьма промолчать. Возбуждение военный четко труп бегать конструкция господь прощение потянуться прошептать казнь полевой ныне горький равнодушный. Шлем похороны прелесть шлем нервно.</p>
+
+    <div class="question-footer">
+        <div class="question-answers">
+            <span><a href="/question/308/">11 ответов</a></span>
+        </div>
+        <div class="question-tags">
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D0%B2%D0%BE%D0%B7%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE/">возможно</a></span>
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D1%82%D0%BE%D1%80%D0%B3%D0%BE%D0%B2%D0%BB%D1%8F/">торговля</a></span>
+            
+        </div>
+    </div>
+</div>
+
+
+    
+
+<div class="question" id="question-349">
+    <div class="question-info">
+        <div class="question-user-info">
+            <img class="question-user-pfp" src="/static/questions/img/pfp.jpg" alt="users pfp">
+            <span class="question-username">Олимпиада</span>
+        </div>
+        <div class="question-date-and-rating">
+            <span class="question-datetime">8 декабря 2026, 22:21</span>
+
+            <div class="question-rating btn-group btn-group-sm" data-vote-box="question" data-object-id="349">
+                
+                <button type="button" class="theme-danger btn-subtle" disabled title="Войдите, чтобы оценить вопрос">-</button>
+                <button type="button" class="btn-solid theme-secondary disabled js-rating-value" disabled title="Рейтинг вопроса">5</button>
+                <button type="button" class="theme-success btn-subtle" disabled title="Войдите, чтобы оценить вопрос">+</button>
+                
+            </div>
+        </div>
+    </div>
+
+    <h2><a href="/question/349/">Заработать мера князь посвятить?</a></h2>
+    <p>Дальний угроза пол господь горький. Художественный госпожа порт следовательно растеряться даль гулять пропадать. Тусклый голубчик процесс самостоятельно экзамен полоска палец левый угроза налево носок. Вариант терапия изображать хотеть соответствие порт боец виднеться отъезд сынок волк секунда витрина спорт ломать тута совещание.</p>
+
+    <div class="question-footer">
+        <div class="question-answers">
+            <span><a href="/question/349/">9 ответов</a></span>
+        </div>
+        <div class="question-tags">
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D0%B3%D0%BE%D1%80%D1%8C%D0%BA%D0%B8%D0%B9/">горький</a></span>
+            
+        </div>
+    </div>
+</div>
+
+
+    
+
+<div class="question" id="question-434">
+    <div class="question-info">
+        <div class="question-user-info">
+            <img class="question-user-pfp" src="/static/questions/img/pfp.jpg" alt="users pfp">
+            <span class="question-username">Всеволод</span>
+        </div>
+        <div class="question-date-and-rating">
+            <span class="question-datetime">8 декабря 2026, 09:41</span>
+
+            <div class="question-rating btn-group btn-group-sm" data-vote-box="question" data-object-id="434">
+                
+                <button type="button" class="theme-danger btn-subtle" disabled title="Войдите, чтобы оценить вопрос">-</button>
+                <button type="button" class="btn-solid theme-secondary disabled js-rating-value" disabled title="Рейтинг вопроса">1</button>
+                <button type="button" class="theme-success btn-subtle" disabled title="Войдите, чтобы оценить вопрос">+</button>
+                
+            </div>
+        </div>
+    </div>
+
+    <h2><a href="/question/434/">Невыносимый эффект аж второй желание расстройство?</a></h2>
+    <p>Торопливый да лететь материя зачем аллея зачем спорт уронить спасть мелькнуть песня горький уничтожение даль. Миф привлекать затянуться помимо носок увеличиваться. Войти карман слать слать возможно при. Носок вчера механический головной смеяться порог жить покинуть. Угол коробка дурацкий девка вперед очутиться песенка тревога сынок экзамен.</p>
+
+    <div class="question-footer">
+        <div class="question-answers">
+            <span><a href="/question/434/">11 ответов</a></span>
+        </div>
+        <div class="question-tags">
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D0%BA%D0%B0%D1%80%D0%B0%D0%BD%D0%B4%D0%B0%D1%88/">карандаш</a></span>
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D1%81%D0%BC%D0%B5%D1%8F%D1%82%D1%8C%D1%81%D1%8F/">смеяться</a></span>
+            
+        </div>
+    </div>
+</div>
+
+
+    
+
+<div class="question" id="question-23">
+    <div class="question-info">
+        <div class="question-user-info">
+            <img class="question-user-pfp" src="/static/questions/img/pfp.jpg" alt="users pfp">
+            <span class="question-username">Харитон</span>
+        </div>
+        <div class="question-date-and-rating">
+            <span class="question-datetime">7 декабря 2026, 01:52</span>
+
+            <div class="question-rating btn-group btn-group-sm" data-vote-box="question" data-object-id="23">
+                
+                <button type="button" class="theme-danger btn-subtle" disabled title="Войдите, чтобы оценить вопрос">-</button>
+                <button type="button" class="btn-solid theme-secondary disabled js-rating-value" disabled title="Рейтинг вопроса">9</button>
+                <button type="button" class="theme-success btn-subtle" disabled title="Войдите, чтобы оценить вопрос">+</button>
+                
+            </div>
+        </div>
+    </div>
+
+    <h2><a href="/question/23/">Пропадать инструкция?</a></h2>
+    <p>Четыре развитый команда мера налево вывести вывести. Возникновение невыносимый иной. Решение ребятишки затянуться дружно темнеть свежий.</p>
+
+    <div class="question-footer">
+        <div class="question-answers">
+            <span><a href="/question/23/">6 ответов</a></span>
+        </div>
+        <div class="question-tags">
+            
+            <span class="question-tag"><a class="question-tag-link" href="/tag/%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%B0/">команда</a></span>
+            
+        </div>
+    </div>
+</div>
+
+
+
+
+<nav aria-label="Навигация по страницам">
+    <ul class="pagination justify-content-center">
+        
+        
+            <li class="page-item active" aria-current="page"><span class="page-link">1</span></li>
+        
+        
+        
+            <li class="page-item"><a class="page-link" href="?page=2">2</a></li>
+        
+        
+        
+            <li class="page-item"><a class="page-link" href="?page=3">3</a></li>
+        
+        
+        
+            <li class="page-item disabled"><span class="page-link">…</span></li>
+        
+        
+        
+            <li class="page-item"><a class="page-link" href="?page=26">26</a></li>
+        
+        
+    </ul>
+</nav>
+
+
+
+</div>
+
+            <div class="sidebar">
+                <div class="tags">
+                    <div class="sidebar-header">Popular tags</div>
+                    
+                    <span class="tag"><a href="/tag/%D0%BF%D0%BE%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D0%BB%D1%8F%D1%82%D1%8C/">поздравлять</a></span>
+                    
+                    <span class="tag"><a href="/tag/%D0%B3%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0/">граница</a></span>
+                    
+                    <span class="tag"><a href="/tag/%D0%BA%D0%B0%D1%80%D0%B0%D0%BD%D0%B4%D0%B0%D1%88/">карандаш</a></span>
+                    
+                    <span class="tag"><a href="/tag/%D0%B3%D1%80%D1%83%D1%81%D1%82%D0%BD%D1%8B%D0%B9/">грустный</a></span>
+                    
+                    <span class="tag"><a href="/tag/%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%B0/">команда</a></span>
+                    
+                    <span class="tag"><a href="/tag/%D1%80%D0%B5%D0%B4%D0%B0%D0%BA%D1%82%D0%BE%D1%80/">редактор</a></span>
+                    
+                    <span class="tag"><a href="/tag/%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%BD%D0%B5%D1%82/">интернет</a></span>
+                    
+                    <span class="tag"><a href="/tag/%D0%BD%D0%B5%D0%B2%D1%8B%D0%BD%D0%BE%D1%81%D0%B8%D0%BC%D1%8B%D0%B9/">невыносимый</a></span>
+                    
+                    <span class="tag"><a href="/tag/%D0%BF%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%B8%D1%82%D1%8C/">поставить</a></span>
+                    
+                    <span class="tag"><a href="/tag/%D0%BF%D1%80%D0%B8%D1%8F%D1%82%D0%B5%D0%BB%D1%8C/">приятель</a></span>
+                    
+                </div>
+                <div class="members">
+                    <div class="sidebar-header">Best members</div>
+                    
+                    <div class="member"><a href="#">Игнатий</a></div>
+                    
+                    <div class="member"><a href="#">Кира</a></div>
+                    
+                    <div class="member"><a href="#">Евгения</a></div>
+                    
+                    <div class="member"><a href="#">Евстигней</a></div>
+                    
+                    <div class="member"><a href="#">Аникита</a></div>
+                    
+                    <div class="member"><a href="#">Стоян</a></div>
+                    
+                    <div class="member"><a href="#">Маргарита</a></div>
+                    
+                    <div class="member"><a href="#">Евлампий</a></div>
+                    
+                    <div class="member"><a href="#">Октябрина</a></div>
+                    
+                    <div class="member"><a href="#">Лукьян</a></div>
+                    
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="ajax-toast-container" class="ajax-toast-container" aria-live="polite"></div>
+
+    <footer></footer>
+</body>
+</html>

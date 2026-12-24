@@ -1,0 +1,49 @@
+{% extends "questions/layout/base.html" %}
+
+{% block title %}Новый вопрос{% endblock %}
+
+{% block questions-header %}
+<div class="main-header">
+    <span id="questions-header">New Question</span>
+</div>
+{% endblock questions-header %}
+
+{% block content %}
+<form method="post" action="{% url 'ask' %}" class="new-question-area" novalidate>
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+    <div class="settings-row">
+        <div class="label-spacer"></div>
+        <div class="form-errors">
+            {% for error in form.non_field_errors %}
+                <div class="wrong-password">{{ error }}</div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% for field in form %}
+    <div class="settings-row">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        <div class="field-column">
+            {{ field }}
+            {% if field.errors %}
+            <div class="field-errors">
+                {% for error in field.errors %}
+                    <div class="wrong-password">{{ error }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+
+    <div class="settings-row">
+        <div class="label-spacer"></div>
+        <div class="ask-button">
+            <button type="submit">Спросить</button>
+        </div>
+    </div>
+</form>
+{% endblock content %}

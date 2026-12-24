@@ -1,0 +1,57 @@
+{% extends "questions/layout/base.html" %}
+
+{% block title %}Вход{% endblock %}
+
+{% block questions-header %}
+<div class="main-header">
+    <span id="questions-header">Log in</span>
+</div>
+{% endblock questions-header %}
+
+{% block content %}
+<form method="post" action="{% url 'login' %}" class="new-question-area" novalidate>
+    {% csrf_token %}
+    {% if next %}
+        <input type="hidden" name="next" value="{{ next }}">
+    {% endif %}
+
+    {% if form.non_field_errors %}
+    <div class="settings-row">
+        <div class="label-spacer"></div>
+        <div class="form-errors">
+            {% for error in form.non_field_errors %}
+                <div class="wrong-password">{{ error }}</div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% for field in form %}
+    <div class="settings-row">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        <div class="field-column">
+            {{ field }}
+            {% if field.errors %}
+            <div class="field-errors">
+                {% for error in field.errors %}
+                    <div class="wrong-password">{{ error }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+
+    <div class="settings-row">
+        <div class="label-spacer"></div>
+        <div class="ask-button">
+            <button type="submit">Войти</button>
+        </div>
+    </div>
+
+    <div class="settings-row">
+        <div class="label-spacer"></div>
+        <a href="{% url 'signup' %}">Нет аккаунта? Сейчас сделаем!</a>
+    </div>
+</form>
+{% endblock content %}

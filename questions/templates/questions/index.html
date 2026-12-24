@@ -1,0 +1,16 @@
+{% extends 'questions/layout/base.html' %}
+
+{% block title %}Новые вопросы{% endblock %}
+
+{% block questions-header %}
+<div class="main-header">
+    <span id="questions-header">New Questions</span>
+    <span id="hot-questions-link"><a href="{% url 'hot' %}">Hot questions</a></span>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="questions">
+    {% include 'questions/partials/questions_list.html' %}
+</div>
+{% endblock %}

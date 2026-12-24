@@ -1,0 +1,62 @@
+{% load static %}
+
+<div class="question {% if answer.is_correct %}best-answer{% endif %}" id="answer-{{ answer.pk }}" data-answer-card="{{ answer.pk }}">
+    <div class="question-info">
+        <div class="question-user-info">
+            <img class="question-user-pfp" src="{% if answer.author.profile %}{{ answer.author.profile.avatar_url }}{% else %}{% static 'questions/img/pfp.jpg' %}{% endif %}" alt="users pfp">
+            <span class="question-username">{% if answer.author.profile %}{{ answer.author.profile.display_name }}{% else %}{{ answer.author.username }}{% endif %}</span>
+        </div>
+        <div class="question-date-and-rating">
+            <span class="question-datetime">{{ answer.created_at|date:"j E Y, H:i" }}</span>
+
+            <div class="question-rating btn-group btn-group-sm" data-vote-box="answer" data-object-id="{{ answer.pk }}">
+                {% if user.is_authenticated %}
+                <button
+                    type="button"
+                    class="theme-danger btn-subtle js-vote-btn {% if answer.user_vote == -1 %}vote-active{% endif %}"
+                    data-vote-target="answer"
+                    data-id="{{ answer.pk }}"
+                    data-vote-type="dislike"
+                    {% if answer.user_vote == -1 %}disabled title="Вы уже поставили дизлайк этому ответу"{% else %}title="Не нравится"{% endif %}
+                >-</button>
+                <button type="button" class="btn-solid theme-secondary disabled js-rating-value" disabled>{{ answer.rating }}</button>
+                <button
+                    type="button"
+                    class="theme-success btn-subtle js-vote-btn {% if answer.user_vote == 1 %}vote-active{% endif %}"
+                    data-vote-target="answer"
+                    data-id="{{ answer.pk }}"
+                    data-vote-type="like"
+                    {% if answer.user_vote == 1 %}disabled title="Вы уже поставили лайк этому ответу"{% else %}title="Нравится"{% endif %}
+                >+</button>
+                {% else %}
+                <button type="button" class="theme-danger btn-subtle" disabled title="Войдите, чтобы оценить ответ">-</button>
+                <button type="button" class="btn-solid theme-secondary disabled js-rating-value" disabled title="Рейтинг ответа">{{ answer.rating }}</button>
+                <button type="button" class="theme-success btn-subtle" disabled title="Войдите, чтобы оценить ответ">+</button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <p>{{ answer.text|linebreaksbr }}</p>
+
+    <div class="answer-footer">
+        {% if user.is_authenticated and user.id == question.author_id %}
+        <div class="form-field">
+            <input
+                type="checkbox"
+                id="check-{{ answer.pk }}"
+                class="check js-correct-answer"
+                data-question-id="{{ question.pk }}"
+                data-answer-id="{{ answer.pk }}"
+                {% if answer.is_correct %}checked{% endif %}
+                title="Отметить как правильный ответ"
+            />
+            <label for="check-{{ answer.pk }}">Correct!</label>
+        </div>
+        {% elif answer.is_correct %}
+        <div class="correct-badge" title="Автор вопроса отметил этот ответ как правильный">
+            ✓ Correct!
+        </div>
+        {% endif %}
+    </div>
+</div>
